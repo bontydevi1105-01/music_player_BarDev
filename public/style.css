@@ -1,11 +1,5 @@
 /* =========================================================
-   PIGGY / BARSHA MUSIC
-   COMPLETE STYLE.CSS
-   ========================================================= */
-
-
-/* =========================================================
-   GLOBAL RESET
+   BARSHA MUSIC - COMPLETE CSS
    ========================================================= */
 
 * {
@@ -14,131 +8,129 @@
     box-sizing: border-box;
 }
 
-
-html {
-    width: 100%;
-    min-height: 100%;
-}
-
-
+html,
 body {
     width: 100%;
-    min-height: 100vh;
-
-    margin: 0;
-    padding: 0;
-
-    background: #050505;
-    color: #ffffff;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
+    min-height: 100%;
     overflow-x: hidden;
+    background: #000;
+}
+
+body {
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 
-button,
-input {
-    font-family: inherit;
-}
-
-
 /* =========================================================
-   YOUTUBE FULL SCREEN BACKGROUND
-   ========================================================= */
-/* =========================================================
-   FULL SCREEN YOUTUBE VIDEO
-   ========================================================= */
-
-/* #youtube-background {
-    position: fixed !important;
-
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 100vh !important;
-
-    overflow: hidden !important;
-
-    background: #000000;
-
-    z-index: 0;
-} */
-/* =========================================================
-   DEFAULT BACKGROUND IMAGE
-   SHOWN WHEN NO YOUTUBE VIDEO IS PLAYING
+   BACKGROUND
    ========================================================= */
 
 #youtube-background {
-    background-image:
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+    /*
+     * THIS IS WHAT SHOWS WHEN THE WEBSITE STARTS.
+     */
+    background:
         linear-gradient(
-            rgba(0, 0, 0, 0.35),
-            rgba(0, 0, 0, 0.55)
+            rgba(0, 0, 0, 0.18),
+            rgba(0, 0, 0, 0.40)
         ),
         url("/assets/background.jpg");
 
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
+
+    background-color: #111;
 }
 
 
+/* =========================================================
+   YOUTUBE VIDEO
+   ========================================================= */
+
+/*
+ * IMPORTANT:
+ *
+ * Video is hidden when the page starts.
+ *
+ * JavaScript will add:
+ *
+ * body.song-playing
+ *
+ * when a song starts.
+ */
+
 #youtube-player {
-    position: absolute !important;
+    position: absolute;
 
-    top: 50% !important;
-    left: 50% !important;
+    inset: 0;
 
-    width: 100vw !important;
-    height: 100vh !important;
+    width: 100%;
+    height: 100%;
 
-    transform:
-        translate(
-            -50%,
-            -50%
-        ) !important;
+    overflow: hidden;
 
-    overflow: hidden !important;
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+
+    background: #000;
 }
 
 
 /*
- * Make YouTube video larger than the viewport.
- *
- * This crops the sides/top as necessary,
- * just like background-size: cover.
+ * SHOW VIDEO ONLY WHEN SONG IS PLAYING
+ */
+
+body.song-playing #youtube-player {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/*
+ * YouTube iframe
  */
 
 #youtube-player iframe {
-    position: absolute !important;
+    position: absolute;
 
-    top: 50% !important;
-    left: 50% !important;
+    top: 50%;
+    left: 50%;
 
-    width: 177.78vh !important;
+    width: 177.78vh;
+    height: 100vh;
 
-    height: 100vh !important;
-
-    min-width: 100vw !important;
-
-    min-height: 56.25vw !important;
+    min-width: 100vw;
+    min-height: 56.25vw;
 
     transform:
-        translate(
-            -50%,
-            -50%
-        ) !important;
+        translate(-50%, -50%);
 
-    border: none !important;
+    border: none;
 }
 
+
 /* =========================================================
-   BACKGROUND DARK OVERLAY
+   DARK OVERLAY
    ========================================================= */
 
 .background-overlay {
@@ -146,20 +138,15 @@ input {
 
     inset: 0;
 
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
 
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.20) 40%,
-            rgba(0, 0, 0, 0.70)
-        );
+    z-index: 2;
 
     pointer-events: none;
 
-    z-index: 1;
+    background:
+        rgba(0, 0, 0, 0.08);
 }
 
 
@@ -170,15 +157,15 @@ input {
 .app {
     position: relative;
 
+    z-index: 10;
+
     width: 100%;
+
     min-height: 100vh;
 
-    margin: 0;
-    padding: 0;
+    background: transparent;
 
     overflow-x: hidden;
-
-    z-index: 5;
 }
 
 
@@ -193,10 +180,9 @@ input {
     left: 0;
 
     width: 100%;
-    height: 88px;
+    height: 90px;
 
-    padding:
-        12px 40px;
+    padding: 0 45px;
 
     display: flex;
 
@@ -206,26 +192,18 @@ input {
 
     gap: 30px;
 
+    z-index: 100;
+
     background:
-        rgba(
-            5,
-            5,
-            5,
-            0.88
-        );
+        rgba(0, 0, 0, 0.70);
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.10
-        );
+        rgba(255, 255, 255, 0.10);
 
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
 
-    z-index: 2000;
+    -webkit-backdrop-filter: blur(12px);
 }
 
 
@@ -238,37 +216,25 @@ input {
 
     align-items: center;
 
-    justify-content: flex-start;
-
-    gap: 10px;
+    gap: 12px;
 
     flex-shrink: 0;
-
-    min-width: 0;
 }
 
 
 .pig-button {
-    width: 48px;
-    height: 48px;
-
-    min-width: 48px;
+    width: 58px;
+    height: 58px;
 
     padding: 0;
 
     border: none;
 
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.08
-        );
-
     border-radius: 50%;
 
     overflow: hidden;
+
+    background: transparent;
 
     cursor: pointer;
 
@@ -278,17 +244,15 @@ input {
 
     justify-content: center;
 
-    transition:
-        transform 0.2s ease,
-        filter 0.2s ease;
+    flex-shrink: 0;
 }
 
 
 .pig-button img {
-    display: block;
-
     width: 100%;
     height: 100%;
+
+    display: block;
 
     object-fit: cover;
 
@@ -296,37 +260,12 @@ input {
 }
 
 
-.pig-button:hover {
-    transform: scale(1.08);
-
-    filter:
-        drop-shadow(
-            0 0 10px
-            rgba(
-                255,
-                150,
-                200,
-                0.75
-            )
-        );
-}
-
-
-.pig-button:active {
-    transform: scale(0.95);
-}
-
-
 .logo-title {
-    display: block;
+    color: #fff;
 
-    color: #ffffff;
-
-    font-size: 28px;
+    font-size: 32px;
 
     font-weight: 700;
-
-    line-height: 1;
 
     white-space: nowrap;
 }
@@ -337,141 +276,91 @@ input {
    ========================================================= */
 
 .search-container {
-    width: min(
-        480px,
-        45vw
-    );
+    width: min(560px, 45vw);
 
-    height: 48px;
+    height: 56px;
 
     display: flex;
 
-    flex-shrink: 1;
+    border-radius: 12px;
 
-    min-width: 0;
+    overflow: hidden;
+
+    background: #303030;
 }
 
 
-.search-container input {
+#searchInput {
     flex: 1;
-
-    width: 100%;
 
     min-width: 0;
 
-    height: 48px;
+    height: 100%;
 
-    padding:
-        0 16px;
+    padding: 0 18px;
 
     border: none;
 
     outline: none;
 
-    border-radius:
-        9px 0 0 9px;
+    background: #303030;
 
-    background:
-        rgba(
-            55,
-            55,
-            55,
-            0.90
-        );
+    color: #fff;
 
-    color: #ffffff;
-
-    font-size: 16px;
+    font-size: 17px;
 }
 
 
-.search-container input::placeholder {
+#searchInput::placeholder {
     color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
+        rgba(255, 255, 255, 0.55);
 }
 
 
-.search-container input:focus {
-    background:
-        rgba(
-            65,
-            65,
-            65,
-            0.95
-        );
-}
+#searchButton {
+    width: 80px;
 
-
-.search-container button {
-    width: 68px;
-
-    min-width: 68px;
-
-    height: 48px;
+    height: 100%;
 
     border: none;
 
-    border-radius:
-        0 9px 9px 0;
+    background: #ff0000;
 
-    background: #ff0808;
+    color: #fff;
 
-    color: #ffffff;
-
-    font-size: 21px;
+    font-size: 25px;
 
     cursor: pointer;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
 }
 
 
-.search-container button:hover {
-    background: #ff2424;
-}
-
-
-.search-container button:active {
-    transform: scale(0.96);
+#searchButton:hover {
+    background: #e00000;
 }
 
 
 /* =========================================================
-   MAIN CONTENT
+   MAIN
    ========================================================= */
 
 .main {
     position: relative;
 
-    width: 100%;
-
-    min-height: 100vh;
-
-    padding-top: 88px;
+    z-index: 20;
 
     display: grid;
 
     grid-template-columns:
-        minmax(
-            0,
-            1fr
-        )
+        minmax(0, 1fr)
         360px;
 
-    z-index: 10;
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding-top: 90px;
+
+    background: transparent;
 
     transition:
         opacity 0.5s ease,
@@ -481,54 +370,31 @@ input {
 
 
 /* =========================================================
-   CONTENT HIDE
-   ========================================================= */
-
-.main.content-hidden {
-    opacity: 0;
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transform:
-        scale(0.985);
-}
-
-
-/* =========================================================
-   CONTENT AREA
+   CONTENT
    ========================================================= */
 
 .content {
-    position: relative;
-
-    width: 100%;
-
     min-width: 0;
 
     min-height:
-        calc(
-            100vh - 88px
-        );
+        calc(100vh - 90px);
 
-    padding:
-        40px;
+    padding: 40px;
+
+    background:
+        rgba(0, 0, 0, 0.10);
 }
 
 
 .section-header {
-    width: 100%;
-
     margin-bottom: 30px;
 }
 
 
-.section-header h1,
-.content h1 {
-    color: #ffffff;
+.section-header h1 {
+    color: #fff;
 
-    font-size: 36px;
+    font-size: 42px;
 
     line-height: 1.2;
 
@@ -536,13 +402,7 @@ input {
 }
 
 
-/* =========================================================
-   EMPTY SEARCH MESSAGE
-   ========================================================= */
-
 .empty-message {
-    width: 100%;
-
     min-height: 300px;
 
     display: flex;
@@ -551,17 +411,12 @@ input {
 
     justify-content: center;
 
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
-
-    font-size: 17px;
-
     text-align: center;
+
+    color:
+        rgba(255, 255, 255, 0.65);
+
+    font-size: 18px;
 }
 
 
@@ -570,136 +425,79 @@ input {
    ========================================================= */
 
 .song-grid {
-    width: 100%;
-
     display: grid;
 
     grid-template-columns:
         repeat(
-            4,
-            minmax(
-                0,
-                1fr
-            )
+            auto-fill,
+            minmax(220px, 1fr)
         );
 
-    gap: 22px;
+    gap: 24px;
+
+    padding-bottom: 220px;
 }
 
 
-/* =========================================================
-   SONG CARD
-   ========================================================= */
-
 .song-card {
-    position: relative;
-
-    width: 100%;
-
-    min-width: 0;
-
     overflow: hidden;
 
     border-radius: 12px;
 
     background:
-        rgba(
-            30,
-            30,
-            30,
-            0.90
-        );
+        rgba(25, 25, 25, 0.90);
 
     cursor: pointer;
 
     transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
+        transform 0.25s ease,
+        background 0.25s ease;
 }
 
 
 .song-card:hover {
     transform:
-        translateY(-4px);
+        translateY(-5px);
 
     background:
-        rgba(
-            45,
-            45,
-            45,
-            0.95
-        );
-
-    box-shadow:
-        0 12px 30px
-        rgba(
-            0,
-            0,
-            0,
-            0.35
-        );
+        rgba(45, 45, 45, 0.95);
 }
 
 
 .song-card img {
-    display: block;
-
     width: 100%;
 
     aspect-ratio: 16 / 9;
 
     object-fit: cover;
 
-    background: #111111;
+    display: block;
 }
 
 
-.song-info {
-    padding:
-        12px 14px 15px;
+.song-card-content {
+    padding: 14px;
 }
 
 
-.song-title {
-    width: 100%;
+.song-card-title {
+    color: #fff;
 
-    overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
-
-    color: #ffffff;
-
-    font-size: 16px;
-
-    line-height: 21px;
+    font-size: 17px;
 
     font-weight: 600;
+
+    line-height: 1.35;
 }
 
 
-.song-channel {
-    margin-top: 6px;
-
-    width: 100%;
-
-    overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
+.song-card-channel {
+    margin-top: 8px;
 
     color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
+        rgba(255, 255, 255, 0.55);
 
-    font-size: 13px;
+    font-size: 14px;
 }
 
 
@@ -708,38 +506,25 @@ input {
    ========================================================= */
 
 .sidebar {
-    position: relative;
-
-    width: 100%;
-
     min-width: 0;
 
     min-height:
-        calc(
-            100vh - 88px
-        );
+        calc(100vh - 90px);
 
-    padding:
-        30px 22px;
+    padding: 32px 24px;
+
+    overflow-y: auto;
 
     background:
-        rgba(
-            15,
-            15,
-            15,
-            0.82
-        );
+        rgba(10, 10, 10, 0.65);
 
     border-left:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.10
-        );
+        rgba(255, 255, 255, 0.12);
 
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
 }
 
 
@@ -750,152 +535,75 @@ input {
 
     justify-content: space-between;
 
-    gap: 10px;
-
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 
 .playlist-header h2 {
-    font-size: 28px;
-
-    line-height: 1.2;
+    font-size: 30px;
 }
 
 
-.playlist-header span {
+#playlistCount {
     color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
+        rgba(255, 255, 255, 0.55);
 
     font-size: 14px;
-
-    white-space: nowrap;
 }
 
 
-/* =========================================================
-   PLAYLIST
-   ========================================================= */
-
 .playlist {
-    width: 100%;
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
 }
 
 
 .empty-playlist {
-    padding-top: 30px;
-
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.45
-        );
+    padding: 30px 10px;
 
     text-align: center;
 
-    font-size: 16px;
+    color:
+        rgba(255, 255, 255, 0.45);
 }
 
 
+/* =========================================================
+   PLAYLIST ITEM
+   ========================================================= */
+
 .playlist-item {
-    width: 100%;
+    display: grid;
 
-    min-width: 0;
+    grid-template-columns:
+        70px
+        minmax(0, 1fr);
 
-    padding: 10px;
-
-    margin-bottom: 8px;
-
-    display: flex;
+    gap: 12px;
 
     align-items: center;
 
-    gap: 10px;
+    padding: 10px;
 
-    border-radius: 9px;
+    border-radius: 10px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.06
-        );
+        rgba(40, 40, 40, 0.70);
 
     cursor: pointer;
-
-    transition:
-        background 0.2s ease;
-}
-
-
-.playlist-item:hover {
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.12
-        );
 }
 
 
 .playlist-item img {
-    width: 76px;
-
-    height: 48px;
-
-    min-width: 76px;
+    width: 70px;
+    height: 50px;
 
     object-fit: cover;
 
-    border-radius: 6px;
-}
-
-
-.playlist-item-info {
-    min-width: 0;
-}
-
-
-.playlist-item-title {
-    overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
-
-    font-size: 15px;
-
-    font-weight: 600;
-}
-
-
-.playlist-item-channel {
-    margin-top: 4px;
-
-    overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
-
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.50
-        );
-
-    font-size: 12px;
+    border-radius: 7px;
 }
 
 
@@ -906,138 +614,92 @@ input {
 .music-player {
     position: fixed;
 
-    top: 90%;
+    top: 50%;
     left: 50%;
 
     transform:
-        translate(
-            -50%,
-            -50%
-        );
+        translate(-50%, -50%);
+
+    z-index: 200;
 
     width:
         min(
-            890px,
-            calc(
-                100vw - 90px
-            )
+            960px,
+            calc(100vw - 80px)
         );
 
-    min-height: 96px;
+    min-height: 120px;
 
-    padding:
-        10px 14px;
+    padding: 16px 22px;
 
     display: grid;
 
     grid-template-columns:
-        64px
-        minmax(
-            0,
-            1fr
-        )
+        75px
+        minmax(200px, 1fr)
         auto
         auto;
 
     align-items: center;
 
-    gap: 14px;
+    gap: 18px;
 
     border:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
+        rgba(255, 255, 255, 0.22);
 
-    border-radius: 26px;
+    border-radius: 28px;
 
     background:
-        rgba(
-            18,
-            15,
-            14,
-            0.90
-        );
+        rgba(15, 12, 12, 0.88);
 
-    backdrop-filter:
-        blur(18px);
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
 
     box-shadow:
-        0 20px 70px
-        rgba(
-            0,
-            0,
-            0,
-            0.60
-        );
+        0 25px 80px
+        rgba(0, 0, 0, 0.65);
 
-    z-index: 5000;
+    opacity: 1;
 
     transition:
-        opacity 0.4s ease,
-        background 0.4s ease,
-        box-shadow 0.4s ease;
+        opacity 0.4s ease;
 }
 
 
-/* =========================================================
-   PLAYER PLAYING OPACITY
-   ========================================================= */
+/*
+ * 40% while music is playing.
+ */
 
 .music-player.playing {
     opacity: 0.40;
-
-    background:
-        rgba(
-            18,
-            15,
-            14,
-            0.60
-        );
-
-    box-shadow:
-        0 15px 50px
-        rgba(
-            0,
-            0,
-            0,
-            0.40
-        );
 }
 
 
-.music-player:not(.playing) {
-    opacity: 1;
+.music-player.playing:hover {
+    opacity: 0.90;
 }
 
 
 /* =========================================================
-   PLAYER THUMBNAIL
+   THUMBNAIL
    ========================================================= */
 
 .player-thumbnail {
-    width: 64px;
-
-    height: 64px;
-
-    min-width: 64px;
-
-    border-radius: 11px;
+    width: 75px;
+    height: 75px;
 
     overflow: hidden;
 
-    background: #111111;
+    border-radius: 12px;
+
+    background: #111;
 }
 
 
 .player-thumbnail img {
-    display: block;
-
     width: 100%;
-
     height: 100%;
 
     object-fit: cover;
@@ -1049,100 +711,73 @@ input {
    ========================================================= */
 
 .player-info {
-    width: 100%;
-
     min-width: 0;
 
     overflow: hidden;
 }
 
 
-.current-title,
-#currentTitle {
-    width: 100%;
-
+.current-title {
     overflow: hidden;
-
-    white-space: nowrap;
 
     text-overflow: ellipsis;
 
-    color: #ffffff;
+    white-space: nowrap;
 
-    font-size: 16px;
+    color: #fff;
 
-    line-height: 22px;
+    font-size: 17px;
 
     font-weight: 700;
 }
 
 
-.current-channel,
-#currentChannel {
-    width: 100%;
+.current-channel {
+    margin-top: 6px;
 
     overflow: hidden;
 
-    white-space: nowrap;
-
     text-overflow: ellipsis;
 
-    margin-top: 3px;
+    white-space: nowrap;
 
     color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
+        rgba(255, 255, 255, 0.55);
 
-    font-size: 13px;
-
-    line-height: 18px;
+    font-size: 14px;
 }
 
 
 /* =========================================================
-   SEEK ROW
+   SEEK
    ========================================================= */
 
 .seek-row {
-    width: 100%;
+    display: grid;
 
-    display: flex;
+    grid-template-columns:
+        auto
+        minmax(100px, 1fr)
+        auto;
 
     align-items: center;
 
     gap: 8px;
 
-    margin-top: 8px;
+    margin-top: 12px;
 }
 
 
 .seek-row span {
-    min-width: 30px;
-
     color:
-        rgba(
-            255,
-            255,
-            255,
-            0.65
-        );
+        rgba(255, 255, 255, 0.65);
 
-    font-size: 10px;
-
-    text-align: center;
+    font-size: 11px;
 }
 
 
 #seekBar {
-    flex: 1;
-
     width: 100%;
-
-    min-width: 0;
 
     height: 5px;
 
@@ -1150,17 +785,14 @@ input {
 
     -webkit-appearance: none;
 
-    background: transparent;
-
     cursor: pointer;
 
-    outline: none;
+    border-radius: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.25);
 }
 
-
-/* =========================================================
-   SEEK BAR - CHROME
-   ========================================================= */
 
 #seekBar::-webkit-slider-runnable-track {
     height: 5px;
@@ -1168,12 +800,7 @@ input {
     border-radius: 10px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.35
-        );
+        rgba(255, 255, 255, 0.30);
 }
 
 
@@ -1183,7 +810,6 @@ input {
     -webkit-appearance: none;
 
     width: 13px;
-
     height: 13px;
 
     margin-top: -4px;
@@ -1192,15 +818,9 @@ input {
 
     border-radius: 50%;
 
-    background: #ffffff;
-
-    cursor: pointer;
+    background: #fff;
 }
 
-
-/* =========================================================
-   SEEK BAR - FIREFOX
-   ========================================================= */
 
 #seekBar::-moz-range-track {
     height: 5px;
@@ -1208,32 +828,24 @@ input {
     border-radius: 10px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.35
-        );
+        rgba(255, 255, 255, 0.30);
 }
 
 
 #seekBar::-moz-range-thumb {
     width: 13px;
-
     height: 13px;
 
     border: none;
 
     border-radius: 50%;
 
-    background: #ffffff;
-
-    cursor: pointer;
+    background: #fff;
 }
 
 
 /* =========================================================
-   PLAYER CONTROLS
+   CONTROLS
    ========================================================= */
 
 .player-controls {
@@ -1243,109 +855,59 @@ input {
 
     justify-content: center;
 
-    gap: 10px;
+    gap: 12px;
 }
 
 
 .control-button,
 .play-button {
-    border: none;
-
-    cursor: pointer;
-
     display: flex;
 
     align-items: center;
 
     justify-content: center;
 
+    flex-shrink: 0;
+
     border-radius: 50%;
 
-    transition:
-        transform 0.15s ease,
-        background 0.15s ease;
+    cursor: pointer;
 }
 
 
 .control-button {
-    width: 42px;
-
-    height: 42px;
-
-    min-width: 42px;
-
-    color: #ffffff;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.08
-        );
+    width: 48px;
+    height: 48px;
 
     border:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.20
-        );
+        rgba(255, 255, 255, 0.25);
 
-    font-size: 16px;
-}
-
-
-.control-button:hover {
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.16
-        );
+        rgba(40, 40, 40, 0.85);
 
-    transform: scale(1.05);
+    color: #fff;
+
+    font-size: 18px;
 }
 
 
 .play-button {
-    width: 54px;
+    width: 60px;
+    height: 60px;
 
-    height: 54px;
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.80);
 
-    min-width: 54px;
+    /*
+     * LIGHT BUTTON
+     */
+    background: #f5f5f5;
 
-    color: #000000;
+    color: #111;
 
-    background:
-        #ffae00;
-
-    box-shadow:
-        0 0 25px
-        rgba(
-            255,
-            174,
-            0,
-            0.30
-        );
-
-    font-size: 19px;
-}
-
-
-.play-button:hover {
-    transform: scale(1.07);
-
-    background:
-        #ffb81c;
-}
-
-
-.play-button:active,
-.control-button:active {
-    transform: scale(0.94);
+    font-size: 21px;
 }
 
 
@@ -1358,44 +920,23 @@ input {
 
     align-items: center;
 
-    gap: 7px;
-
-    min-width: 115px;
-}
-
-
-.volume-control span {
-    font-size: 16px;
+    gap: 8px;
 }
 
 
 #volumeControl {
-    width: 85px;
-
-    height: 5px;
+    width: 100px;
 
     appearance: none;
 
     -webkit-appearance: none;
 
-    background: transparent;
-
-    cursor: pointer;
-}
-
-
-#volumeControl::-webkit-slider-runnable-track {
     height: 5px;
 
     border-radius: 10px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.35
-        );
+        rgba(255, 255, 255, 0.30);
 }
 
 
@@ -1404,175 +945,78 @@ input {
 
     -webkit-appearance: none;
 
-    width: 13px;
-
-    height: 13px;
-
-    margin-top: -4px;
-
-    border: none;
+    width: 14px;
+    height: 14px;
 
     border-radius: 50%;
 
-    background: #ffffff;
-}
-
-
-#volumeControl::-moz-range-track {
-    height: 5px;
-
-    border-radius: 10px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.35
-        );
-}
-
-
-#volumeControl::-moz-range-thumb {
-    width: 13px;
-
-    height: 13px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background: #ffffff;
+    background: #fff;
 }
 
 
 /* =========================================================
-   SHOW / HIDE CONTENT BUTTON
+   SHOW/HIDE BUTTON
    ========================================================= */
 
 .content-toggle-button {
     position: fixed;
 
     top: 50%;
-
     right: 22px;
 
     transform:
         translateY(-50%);
 
-    width: 48px;
+    z-index: 300;
 
-    height: 48px;
-
-    border-radius: 50%;
+    width: 54px;
+    height: 54px;
 
     border:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.30
-        );
+        rgba(255, 255, 255, 0.30);
+
+    border-radius: 50%;
 
     background:
-        rgba(
-            20,
-            20,
-            20,
-            0.80
-        );
+        rgba(20, 20, 20, 0.80);
 
-    color: #ffffff;
+    color: #fff;
 
-    font-size: 19px;
+    font-size: 22px;
 
     cursor: pointer;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    z-index: 10000;
-
-    backdrop-filter: blur(10px);
-
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease;
 }
 
 
-.content-toggle-button:hover {
-    background:
-        rgba(
-            60,
-            60,
-            60,
-            0.90
-        );
+.main.content-hidden {
+    opacity: 0;
 
-    transform:
-        translateY(-50%)
-        scale(1.05);
+    visibility: hidden;
+
+    pointer-events: none;
 }
 
 
 /* =========================================================
-   DESKTOP - MEDIUM
+   SCROLLBAR
    ========================================================= */
 
-@media screen and (max-width: 1200px) {
-
-    .header {
-        padding-left: 25px;
-        padding-right: 25px;
-    }
+::-webkit-scrollbar {
+    width: 8px;
+}
 
 
-    .content {
-        padding: 30px;
-    }
+::-webkit-scrollbar-track {
+    background: #111;
+}
 
 
-    .song-grid {
-        grid-template-columns:
-            repeat(
-                3,
-                minmax(
-                    0,
-                    1fr
-                )
-            );
-    }
+::-webkit-scrollbar-thumb {
+    background:
+        rgba(255, 255, 255, 0.25);
 
-
-    .sidebar {
-        width: 320px;
-    }
-
-
-    .main {
-        grid-template-columns:
-            minmax(
-                0,
-                1fr
-            )
-            320px;
-    }
-
-
-    .music-player {
-        width:
-            min(
-                800px,
-                calc(
-                    100vw - 80px
-                )
-            );
-    }
+    border-radius: 10px;
 }
 
 
@@ -1580,78 +1024,106 @@ input {
    TABLET
    ========================================================= */
 
-@media screen and (max-width: 900px) {
+@media (max-width: 1100px) {
 
     .header {
-        padding:
-            10px 18px;
+        padding: 0 25px;
     }
 
+    .logo-title {
+        font-size: 28px;
+    }
+
+    .search-container {
+        width: 420px;
+    }
+
+    .main {
+        grid-template-columns:
+            minmax(0, 1fr)
+            300px;
+    }
+
+    .music-player {
+        width:
+            calc(100vw - 120px);
+
+        grid-template-columns:
+            65px
+            minmax(180px, 1fr)
+            auto;
+    }
+
+    .volume-control {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        height: 82px;
+
+        padding: 0 18px;
+    }
+
+    .pig-button {
+        width: 48px;
+        height: 48px;
+    }
 
     .logo-title {
         font-size: 24px;
     }
 
-
     .search-container {
-        width: 320px;
-    }
+        width: 48vw;
 
+        height: 48px;
+    }
 
     .main {
         grid-template-columns: 1fr;
-    }
 
+        padding-top: 82px;
+    }
 
     .sidebar {
         display: none;
     }
 
-
     .content {
-        padding:
-            30px 20px 300px;
+        padding: 28px 22px;
     }
-
 
     .song-grid {
         grid-template-columns:
-            repeat(
-                3,
-                minmax(
-                    0,
-                    1fr
-                )
-            );
+            repeat(2, minmax(0, 1fr));
     }
-
 
     .music-player {
         width:
-            calc(
-                100vw - 60px
-            );
+            calc(100vw - 90px);
 
         grid-template-columns:
             58px
-            minmax(
-                0,
-                1fr
-            )
+            minmax(0, 1fr)
             auto;
 
-        gap: 10px;
-    }
+        min-height: 100px;
 
+        padding: 12px 14px;
+    }
 
     .player-thumbnail {
         width: 58px;
-
         height: 58px;
-
-        min-width: 58px;
     }
-
 
     .volume-control {
         display: none;
@@ -1660,1114 +1132,192 @@ input {
 
 
 /* =========================================================
-   MOBILE
+   SMALL MOBILE
    ========================================================= */
 
-@media screen and (max-width: 600px) {
-
-    html,
-    body {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
-        overflow-x: hidden !important;
-    }
-
-
-    .app {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
-        overflow-x: hidden !important;
-    }
-
-
-    /* =====================================================
-       MOBILE HEADER
-       ===================================================== */
+@media (max-width: 600px) {
 
     .header {
-        position: fixed !important;
+        height: 115px;
 
-        top: 0 !important;
-        left: 0 !important;
+        padding: 9px 10px;
 
-        width: 100vw !important;
+        flex-direction: column;
 
-        max-width: 100vw !important;
+        justify-content: center;
 
-        height: 105px !important;
-
-        padding:
-            8px 10px !important;
-
-        display: flex !important;
-
-        flex-direction: column !important;
-
-        align-items: stretch !important;
-
-        justify-content: flex-start !important;
-
-        gap: 7px !important;
-
-        transform: none !important;
-
-        overflow: visible !important;
-
-        z-index: 9999 !important;
+        gap: 9px;
     }
-
-
-    /* =====================================================
-       MOBILE LOGO
-       ===================================================== */
 
     .logo {
-        display: flex !important;
-
-        width: 100% !important;
-
-        height: 40px !important;
-
-        min-width: 0 !important;
-
-        align-items: center !important;
-
-        justify-content: flex-start !important;
-
-        gap: 8px !important;
-
-        margin: 0 !important;
-
-        padding: 0 !important;
-
-        overflow: visible !important;
+        justify-content: center;
     }
-
 
     .pig-button {
-        display: flex !important;
-
-        width: 38px !important;
-
-        height: 38px !important;
-
-        min-width: 38px !important;
-
-        max-width: 38px !important;
-
-        flex-shrink: 0 !important;
-
-        margin: 0 !important;
-
-        padding: 0 !important;
+        width: 40px;
+        height: 40px;
     }
-
 
     .logo-title {
-        display: block !important;
-
-        width: auto !important;
-
-        max-width: none !important;
-
-        margin: 0 !important;
-
-        padding: 0 !important;
-
-        font-size: 21px !important;
-
-        line-height: 1 !important;
-
-        font-weight: 700 !important;
-
-        white-space: nowrap !important;
-
-        overflow: visible !important;
-
-        text-overflow: clip !important;
+        font-size: 21px;
     }
-
-
-    /* =====================================================
-       MOBILE SEARCH
-       ===================================================== */
 
     .search-container {
-        display: flex !important;
+        width: 100%;
 
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
-        height: 42px !important;
-
-        margin: 0 !important;
-
-        padding: 0 !important;
+        height: 44px;
     }
 
-
-    .search-container input {
-        flex: 1 !important;
-
-        width: auto !important;
-
-        min-width: 0 !important;
-
-        height: 42px !important;
-
-        padding:
-            0 12px !important;
-
-        font-size: 14px !important;
+    #searchInput {
+        font-size: 15px;
     }
 
-
-    .search-container button {
-        width: 50px !important;
-
-        min-width: 50px !important;
-
-        max-width: 50px !important;
-
-        height: 42px !important;
+    #searchButton {
+        width: 56px;
     }
-
-
-    /* =====================================================
-       MOBILE MAIN
-       ===================================================== */
 
     .main {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
-        display: block !important;
-
-        padding-top: 105px !important;
-
-        transform: none !important;
+        padding-top: 115px;
     }
-
 
     .content {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
         padding:
-            25px 10px 350px !important;
+            20px 12px;
     }
 
-
-    .section-header {
-        width: 100% !important;
-
-        margin-bottom: 20px !important;
+    .section-header h1 {
+        font-size: 28px;
     }
-
-
-    .section-header h1,
-    .content h1 {
-        font-size: 28px !important;
-
-        line-height: 1.2 !important;
-    }
-
-
-    /* =====================================================
-       MOBILE SONG GRID
-       ===================================================== */
 
     .song-grid {
-        width: 100% !important;
+        grid-template-columns: 1fr;
 
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-
-        display: grid !important;
-
-        grid-template-columns:
-            repeat(
-                2,
-                minmax(
-                    0,
-                    1fr
-                )
-            ) !important;
-
-        gap: 8px !important;
+        gap: 14px;
     }
 
-
-    .song-card {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        min-width: 0 !important;
-    }
-
-
-    .song-card img {
-        width: 100% !important;
-
-        height: auto !important;
-
-        aspect-ratio: 16 / 9 !important;
-
-        object-fit: cover !important;
-    }
-
-
-    .song-info {
-        padding:
-            8px 9px 10px;
-    }
-
-
-    .song-title {
-        font-size: 12px;
-
-        line-height: 16px;
-    }
-
-
-    .song-channel {
-        font-size: 10px;
-
-        line-height: 13px;
-    }
-
-
-    /* =====================================================
-       MOBILE SIDEBAR
-       ===================================================== */
-
-    .sidebar {
-        display: none !important;
-    }
-
-
-    /* =====================================================
-       MOBILE PLAYER
-       ===================================================== */
+    /*
+     * CENTER FLOATING PLAYER
+     */
 
     .music-player {
-        position: fixed !important;
-
-        top: 50% !important;
-
-        left: 50% !important;
-
-        transform:
-            translate(
-                -50%,
-                -50%
-            ) !important;
+        top: 50%;
+        left: 50%;
 
         width:
-            calc(
-                100vw - 65px
-            ) !important;
+            calc(100vw - 65px);
 
-        max-width:
-            calc(
-                100vw - 65px
-            ) !important;
+        min-height: 84px;
 
-        min-width: 0 !important;
-
-        min-height: 80px !important;
-
-        height: auto !important;
-
-        padding: 8px !important;
-
-        display: grid !important;
+        padding: 8px;
 
         grid-template-columns:
-            45px
-            minmax(
-                0,
-                1fr
-            )
-            42px !important;
+            48px
+            minmax(0, 1fr)
+            46px;
 
-        align-items: center !important;
+        gap: 8px;
 
-        gap: 7px !important;
+        border-radius: 20px;
 
-        margin: 0 !important;
-
-        overflow: hidden !important;
-
-        border-radius: 20px !important;
-
-        z-index: 5000 !important;
+        transform:
+            translate(-50%, -50%);
     }
-
-
-    /* =====================================================
-       MOBILE THUMBNAIL
-       ===================================================== */
 
     .player-thumbnail {
-        width: 45px !important;
-
-        height: 45px !important;
-
-        min-width: 45px !important;
-
-        max-width: 45px !important;
-
-        border-radius: 8px !important;
-
-        overflow: hidden !important;
+        width: 48px;
+        height: 48px;
     }
 
-
-    .player-thumbnail img {
-        display: block !important;
-
-        width: 100% !important;
-
-        height: 100% !important;
-
-        object-fit: cover !important;
+    .current-title {
+        font-size: 13px;
     }
 
-
-    /* =====================================================
-       MOBILE PLAYER INFO
-       ===================================================== */
-
-    .player-info {
-        width: 100% !important;
-
-        min-width: 0 !important;
-
-        max-width: 100% !important;
-
-        overflow: hidden !important;
+    .current-channel {
+        font-size: 10px;
     }
-
-
-    .current-title,
-    #currentTitle {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        overflow: hidden !important;
-
-        white-space: nowrap !important;
-
-        text-overflow: ellipsis !important;
-
-        font-size: 12px !important;
-
-        line-height: 16px !important;
-    }
-
-
-    .current-channel,
-    #currentChannel {
-        width: 100% !important;
-
-        max-width: 100% !important;
-
-        overflow: hidden !important;
-
-        white-space: nowrap !important;
-
-        text-overflow: ellipsis !important;
-
-        margin-top: 2px !important;
-
-        font-size: 9px !important;
-
-        line-height: 12px !important;
-    }
-
-
-    /* =====================================================
-       MOBILE SEEK
-       ===================================================== */
 
     .seek-row {
-        width: 100% !important;
+        margin-top: 6px;
 
-        min-width: 0 !important;
-
-        display: flex !important;
-
-        align-items: center !important;
-
-        gap: 4px !important;
-
-        margin-top: 5px !important;
+        gap: 5px;
     }
-
 
     .seek-row span {
-        min-width: 22px !important;
-
-        font-size: 8px !important;
+        font-size: 8px;
     }
 
-
-    #seekBar {
-        flex: 1 !important;
-
-        width: 100% !important;
-
-        min-width: 0 !important;
-
-        height: 4px !important;
+    .control-button {
+        display: none;
     }
 
+    /*
+     * WHITE PLAY BUTTON
+     */
 
-    #seekBar::-webkit-slider-runnable-track {
-        height: 4px !important;
+    .play-button {
+        width: 46px;
+        height: 46px;
+
+        background: #f5f5f5;
+
+        color: #111;
+
+        font-size: 16px;
     }
-
-
-    #seekBar::-webkit-slider-thumb {
-        width: 11px !important;
-
-        height: 11px !important;
-
-        margin-top: -3.5px !important;
-    }
-
-
-    /* =====================================================
-       MOBILE CONTROLS
-       ===================================================== */
-
-    .player-controls {
-        width: 42px !important;
-
-        min-width: 42px !important;
-
-        max-width: 42px !important;
-
-        display: flex !important;
-
-        align-items: center !important;
-
-        justify-content: center !important;
-
-        gap: 0 !important;
-    }
-
-
-    .player-controls .control-button {
-        display: none !important;
-    }
-
-
-    .player-controls .play-button {
-        display: flex !important;
-
-        width: 40px !important;
-
-        height: 40px !important;
-
-        min-width: 40px !important;
-
-        max-width: 40px !important;
-
-        min-height: 40px !important;
-
-        max-height: 40px !important;
-
-        padding: 0 !important;
-
-        margin: 0 !important;
-
-        font-size: 14px !important;
-    }
-
-
-    /* =====================================================
-       MOBILE VOLUME
-       ===================================================== */
-
-    .volume-control {
-        display: none !important;
-    }
-
-
-    #volumeControl {
-        display: none !important;
-    }
-
-
-    /* =====================================================
-       MOBILE MENU BUTTON
-       ===================================================== */
 
     .content-toggle-button {
-        position: fixed !important;
+        right: 7px;
 
-        top: 50% !important;
+        width: 42px;
+        height: 42px;
 
-        right: 7px !important;
-
-        left: auto !important;
-
-        transform:
-            translateY(-50%) !important;
-
-        width: 40px !important;
-
-        height: 40px !important;
-
-        min-width: 40px !important;
-
-        min-height: 40px !important;
-
-        padding: 0 !important;
-
-        z-index: 10000 !important;
+        font-size: 17px;
     }
 
 
-    /* =====================================================
-       HIDDEN CONTENT
-       ===================================================== */
+    /*
+     * MOBILE YOUTUBE VIDEO
+     */
 
-    .main.content-hidden {
-        opacity: 0 !important;
+    #youtube-player iframe {
+        width: 177.78vh;
 
-        visibility: hidden !important;
+        height: 100vh;
 
-        pointer-events: none !important;
+        min-width: 100vw;
 
-        transform:
-            scale(
-                0.98
-            ) !important;
+        min-height: 56.25vw;
     }
 }
 
 
 /* =========================================================
-   SMALL PHONES
+   VERY SMALL PHONE
    ========================================================= */
 
-@media screen and (max-width: 380px) {
-
-    .header {
-        height: 102px !important;
-    }
-
-
-    .main {
-        padding-top: 102px !important;
-    }
-
+@media (max-width: 360px) {
 
     .logo-title {
-        font-size: 19px !important;
+        font-size: 18px;
     }
-
-
-    .pig-button {
-        width: 36px !important;
-
-        height: 36px !important;
-
-        min-width: 36px !important;
-    }
-
-
-    .search-container,
-    .search-container input,
-    .search-container button {
-        height: 40px !important;
-    }
-
 
     .music-player {
         width:
-            calc(
-                100vw - 58px
-            ) !important;
-
-        max-width:
-            calc(
-                100vw - 58px
-            ) !important;
+            calc(100vw - 58px);
 
         grid-template-columns:
             42px
-            minmax(
-                0,
-                1fr
-            )
-            40px !important;
+            minmax(0, 1fr)
+            42px;
     }
-
 
     .player-thumbnail {
-        width: 42px !important;
-
-        height: 42px !important;
-
-        min-width: 42px !important;
+        width: 42px;
+        height: 42px;
     }
 
-
-    .player-controls {
-        width: 40px !important;
-
-        min-width: 40px !important;
-    }
-
-
-    .player-controls .play-button {
-        width: 38px !important;
-
-        height: 38px !important;
-
-        min-width: 38px !important;
-
-        min-height: 38px !important;
-    }
-}
-
-/* =========================================================
-   MOBILE PLAYER BUTTON - LIGHT
-   ========================================================= */
-
-@media screen and (max-width: 600px) {
-
-    .player-controls .play-button {
-        background: rgba(255, 255, 255, 0.90) !important;
-
-        color: #111111 !important;
-
-        box-shadow:
-            0 4px 15px
-            rgba(0, 0, 0, 0.25) !important;
-    }
-
-    .player-controls .play-button:hover {
-        background: #ffffff !important;
-
-        transform: scale(1.05);
-    }
-
-}
-
-
-/* =========================================================
-   END
-   ========================================================= */
-
-/* =========================================================
-   FINAL BACKGROUND LAYER FIX
-   ========================================================= */
-
-/*
- * The page itself must be transparent so the
- * fixed background can be seen.
- */
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    margin: 0;
-    background: transparent !important;
-}
-
-
-/*
- * Main background image
- */
-
-#youtube-background {
-    position: fixed !important;
-
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-
-    width: 100vw !important;
-    height: 100vh !important;
-
-    display: block !important;
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.20),
-            rgba(0, 0, 0, 0.35)
-        ),
-        url("/assets/background.jpg") center center / cover no-repeat
-        !important;
-
-    background-color: transparent !important;
-
-    z-index: 0 !important;
-
-    pointer-events: none !important;
-}
-
-
-/*
- * YouTube player sits above the photo.
- * When there is no iframe, the photo remains visible.
- */
-
-#youtube-player {
-    position: absolute !important;
-
-    inset: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    background: transparent !important;
-
-    z-index: 1 !important;
-
-    overflow: hidden !important;
-}
-
-
-/*
- * YouTube iframe
- */
-
-#youtube-player iframe {
-    position: absolute !important;
-
-    top: 50% !important;
-    left: 50% !important;
-
-    width: 177.78vh !important;
-    height: 100vh !important;
-
-    min-width: 100vw !important;
-    min-height: 56.25vw !important;
-
-    transform:
-        translate(-50%, -50%) !important;
-
-    border: 0 !important;
-}
-
-
-/*
- * Dark overlay must NOT be black.
- */
-
-.background-overlay {
-    position: fixed !important;
-
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 100vh !important;
-
-    background:
-        rgba(0, 0, 0, 0.08) !important;
-
-    z-index: 2 !important;
-
-    pointer-events: none !important;
-}
-
-
-/*
- * IMPORTANT:
- * Make the entire application transparent.
- */
-
-.app {
-    position: relative !important;
-
-    z-index: 10 !important;
-
-    background: transparent !important;
-}
-
-
-/*
- * Main content must be transparent.
- */
-
-.main {
-    background: transparent !important;
-}
-
-
-/*
- * Search result section.
- */
-
-.content {
-    background: transparent !important;
-}
-
-
-/*
- * Playlist can have a slight glass effect.
- */
-
-.sidebar {
-    background:
-        rgba(0, 0, 0, 0.20) !important;
-}
-
-
-/*
- * Header stays dark.
- */
-
-.header {
-    background:
-        rgba(0, 0, 0, 0.70) !important;
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media screen and (max-width: 600px) {
-
-    #youtube-background {
-        width: 100vw !important;
-        height: 100vh !important;
-
-        background-position:
-            center center !important;
-    }
-
-    #youtube-player {
-        width: 100vw !important;
-        height: 100vh !important;
-    }
-
-    #youtube-player iframe {
-        width: 177.78vh !important;
-        height: 100vh !important;
-
-        min-width: 100vw !important;
-        min-height: 56.25vw !important;
-    }
-
-    .main {
-        background: transparent !important;
-    }
-
-    .content {
-        background: transparent !important;
-    }
-
-}
-/*====================*/
-
-/* =========================================================
-   FINAL FULL-SCREEN BACKGROUND
-   ========================================================= */
-
-#youtube-background {
-    position: fixed !important;
-
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 130vh !important;
-
-    z-index: 0 !important;
-
-    overflow: hidden !important;
-
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.20),
-            rgba(0, 0, 0, 0.35)
-        ),
-        url("/assets/background.jpg") !important;
-
-    /*
-     * IMPORTANT:
-     * Stretch the complete image to the viewport.
-     * This prevents the portrait image from being cropped.
-     */
-    background-size: 100% 100% !important;
-
-    background-position: center center !important;
-
-    background-repeat: no-repeat !important;
-
-    background-color: #111 !important;
-
-    pointer-events: none !important;
-}
-
-
-/* =========================================================
-   YOUTUBE VIDEO
-   ========================================================= */
-
-#youtube-player {
-    position: absolute !important;
-
-    inset: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    overflow: hidden !important;
-
-    background: transparent !important;
-
-    z-index: 1 !important;
-}
-
-
-#youtube-player iframe {
-    position: absolute !important;
-
-    top: 50% !important;
-    left: 50% !important;
-
-    width: 100vw !important;
-    height: 56.25vw !important;
-
-    min-width: 177.78vh !important;
-    min-height: 100vh !important;
-
-    transform:
-        translate(-50%, -50%) !important;
-
-    border: 0 !important;
-}
-
-
-/* =========================================================
-   OVERLAY
-   ========================================================= */
-
-.background-overlay {
-    position: fixed !important;
-
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 100vh !important;
-
-    background:
-        rgba(0, 0, 0, 0.08) !important;
-
-    z-index: 2 !important;
-
-    pointer-events: none !important;
-}
-
-
-/* =========================================================
-   APPLICATION
-   ========================================================= */
-
-.app {
-    position: relative !important;
-
-    z-index: 10 !important;
-
-    min-height: 100vh;
-
-    background: transparent !important;
-}
-
-
-.main {
-    background: transparent !important;
-}
-
-
-.content {
-    background: transparent !important;
-}
-
-
-.sidebar {
-    background:
-        rgba(0, 0, 0, 0.25) !important;
-}
-
-
-.header {
-    background:
-        teansparent !important;
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media screen and (max-width: 600px) {
-
-    #youtube-background {
-        width: 100vw !important;
-        height: 100vh !important;
-
-        background-size:
-            100% 100% !important;
-
-        background-position:
-            center center !important;
-    }
-
-    #youtube-player {
-        width: 100vw !important;
-        height: 100vh !important;
-    }
-
-    #youtube-player iframe {
-        width: 177.78vh !important;
-        height: 100vh !important;
-
-        min-width: 100vw !important;
-        min-height: 56.25vw !important;
-    }
-
-    .app {
-        min-height: 100vh;
-
-        background: transparent !important;
-    }
-
-    .main {
-        background: transparent !important;
-    }
-
-    .content {
-        background: transparent !important;
+    .play-button {
+        width: 40px;
+        height: 40px;
     }
 }

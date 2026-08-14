@@ -81,50 +81,25 @@ function createPlayer(videoId) {
     );
 
 
-    player = new YT.Player(
-        "youtube-player",
-        {
+    player = new YT.Player("youtube-player", {
 
-            videoId: videoId,
+        videoId: videoId,
 
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1
+        },
 
-            playerVars: {
-
-                /*
-                 * We want the video to start
-                 * when the user clicked a song.
-                 */
-
-                autoplay: 1,
-
-                controls: 0,
-
-                rel: 0,
-
-                modestbranding: 1,
-
-                playsinline: 1,
-
-                iv_load_policy: 3
-
-            },
-
-
-            events: {
-
-                onReady:
-                    handlePlayerReady,
-
-                onStateChange:
-                    handlePlayerStateChange,
-
-                onError:
-                    handlePlayerError
-
-            }
-
+        events: {
+            onReady: handlePlayerReady,
+            onStateChange: handlePlayerStateChange,
+            onError: handlePlayerError
         }
-    );
+
+    });
 
 }
 
@@ -173,12 +148,21 @@ function handlePlayerReady(event) {
 |--------------------------------------------------------------------------
 */
 
+/*
+|--------------------------------------------------------------------------
+| Player state
+|--------------------------------------------------------------------------
+*/
+
 function handlePlayerStateChange(event) {
 
     console.log(
         "YouTube state:",
         event.data
     );
+
+    const musicPlayer =
+        document.querySelector(".music-player");
 
 
     /*
@@ -190,33 +174,48 @@ function handlePlayerStateChange(event) {
         YT.PlayerState.PLAYING
     ) {
 
+        /*
+         * SHOW YOUTUBE VIDEO
+         */
+
+        document.body.classList.add(
+            "song-playing"
+        );
+
+
+        /*
+         * Update play button
+         */
+
         document.getElementById(
             "playButton"
         ).textContent = "⏸";
 
 
         /*
-        * Add playing effect
-        */
+         * Add playing effect
+         */
 
-        document
-            .querySelector(".music-player")
-            .classList.add(
+        if (musicPlayer) {
+
+            musicPlayer.classList.add(
                 "playing"
             );
 
+        }
+
 
         /*
-        * Automatically hide the
-        * search results + playlist.
-        */
+         * Automatically hide the
+         * search results + playlist.
+         */
 
         hideContent();
 
 
         /*
-        * Start updating seek bar.
-        */
+         * Start updating seek bar.
+         */
 
         startProgressTimer();
 
@@ -232,16 +231,26 @@ function handlePlayerStateChange(event) {
         YT.PlayerState.PAUSED
     ) {
 
+        /*
+         * KEEP VIDEO VISIBLE
+         *
+         * Do NOT remove song-playing here.
+         * The video should remain visible
+         * while paused.
+         */
+
         document.getElementById(
             "playButton"
         ).textContent = "▶";
 
 
-        document
-            .querySelector(".music-player")
-            .classList.remove(
+        if (musicPlayer) {
+
+            musicPlayer.classList.remove(
                 "playing"
             );
+
+        }
 
 
         stopProgressTimer();
@@ -260,9 +269,12 @@ function handlePlayerStateChange(event) {
 
         stopProgressTimer();
 
-
         resetProgress();
 
+
+        /*
+         * Go to next song.
+         */
 
         playNext();
 
@@ -285,7 +297,6 @@ function handlePlayerStateChange(event) {
     }
 
 }
-
 
 /*
 |--------------------------------------------------------------------------
@@ -642,6 +653,11 @@ function renderPlaylist() {
 }
 
 
+/*
+|--------------------------------------------------------------------------
+| Playlist count
+|--------------------------------------------------------------------------
+*/
 /*
 |--------------------------------------------------------------------------
 | Playlist count
@@ -1589,6 +1605,13 @@ function escapeHtml(value) {
 
 }
 
+
+/*
+|--------------------------------------------------------------------------
+| Pig button
+|--------------------------------------------------------------------------
+*/
+
 const pigButton =
     document.getElementById(
         "pig-button"
@@ -1603,6 +1626,7 @@ pigButton.addEventListener(
 
     }
 );
+
 
 /* =========================================================
    HIDE CONTENT
@@ -1631,11 +1655,10 @@ function hideContent() {
         contentToggleButton.title =
             "Show content";
 
-        contentToggleButton
-            .setAttribute(
-                "aria-label",
-                "Show content"
-            );
+        contentToggleButton.setAttribute(
+            "aria-label",
+            "Show content"
+        );
 
     }
 
@@ -1669,15 +1692,10 @@ function showContent() {
         contentToggleButton.title =
             "Hide content";
 
-        contentToggleButton
-            .setAttribute(
-                "aria-label",
-                "Hide content"
-            );
-        contentToggleButton.player =
-                "aria-label",
-                "Hide content";
-
+        contentToggleButton.setAttribute(
+            "aria-label",
+            "Hide content"
+        );
 
     }
 
@@ -1713,5 +1731,100 @@ if (contentToggleButton) {
         "click",
         toggleContent
     );
+
+}
+
+
+/* =========================================================
+   PLAYER STATE SYNC
+   ========================================================= */
+
+function onPlayerStateChange(event) {
+
+    const musicPlayer =
+        document.querySelector(
+            ".music-player"
+        );
+
+
+    if (
+        !musicPlayer ||
+        !window.YT ||
+        !YT.PlayerState
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+        event.data ===
+        YT.PlayerState.PLAYING
+    ) {
+
+        document.body.classList.add(
+            "song-playing"
+        );
+
+        musicPlayer.classList.add(
+            "playing"
+        );
+
+    } else {
+
+        document.body.classList.remove(
+            "song-playing"
+        );
+
+        musicPlayer.classList.remove(
+            "playing"
+        );
+
+    }
+
+}
+function onPlayerStateChange(event) {
+
+    const musicPlayer =
+        document.querySelector(
+            ".music-player"
+        );
+
+    if (
+        !musicPlayer ||
+        !window.YT ||
+        !YT.PlayerState
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+        event.data ===
+        YT.PlayerState.PLAYING
+    ) {
+
+        document.body.classList.add(
+            "song-playing"
+        );
+
+        musicPlayer.classList.add(
+            "playing"
+        );
+
+    } else {
+
+        document.body.classList.remove(
+            "song-playing"
+        );
+
+        musicPlayer.classList.remove(
+            "playing"
+        );
+
+    }
 
 }
