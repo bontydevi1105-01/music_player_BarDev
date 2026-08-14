@@ -1,4 +1,10 @@
 /* =========================================================
+   PIGGY / BARSHA MUSIC
+   COMPLETE STYLE.CSS
+   ========================================================= */
+
+
+/* =========================================================
    GLOBAL RESET
    ========================================================= */
 
@@ -9,62 +15,56 @@
 }
 
 
-html,
-body {
+html {
     width: 100%;
     min-height: 100%;
+}
+
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    background: #050505;
+    color: #ffffff;
 
     font-family:
         Arial,
         Helvetica,
         sans-serif;
 
-    background: #000;
-
-    color: #fff;
-}
-
-
-/*
- * IMPORTANT:
- * Do NOT use overflow: hidden on body.
- *
- * We want the page to scroll.
- */
-body {
     overflow-x: hidden;
 }
 
 
+button,
+input {
+    font-family: inherit;
+}
+
+
 /* =========================================================
-   FULL-SCREEN YOUTUBE BACKGROUND
+   YOUTUBE FULL SCREEN BACKGROUND
    ========================================================= */
 
 #youtube-background {
     position: fixed;
 
-    top: 0;
-    left: 0;
+    inset: 0;
 
     width: 100vw;
     height: 100vh;
 
     overflow: hidden;
 
-    background: #000;
+    background: #000000;
 
     z-index: 0;
 }
 
-
-/*
- * YouTube player container.
- *
- * This behaves like:
- *
- * background-size: cover;
- * background-position: center;
- */
 
 #youtube-player {
     position: absolute;
@@ -73,39 +73,38 @@ body {
     left: 50%;
 
     width: 100vw;
-    height: 56.25vw;
-
-    /*
-     * Make sure 16:9 video covers
-     * the complete viewport.
-     */
-    min-width: 177.78vh;
-    min-height: 100vh;
+    height: 100vh;
 
     transform:
         translate(
             -50%,
             -50%
         );
+
+    overflow: hidden;
 }
 
 
 /*
- * Actual YouTube iframe.
+ * YouTube iframe
  */
 
 #youtube-player iframe {
     position: absolute;
 
-    top: 0;
-    left: 0;
+    top: 50%;
+    left: 50%;
 
-    width: 100% !important;
-    height: 100% !important;
+    width: 100%;
+    height: 100%;
 
-    border: none;
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
 
-    display: block;
+    border: 0;
 }
 
 
@@ -116,28 +115,22 @@ body {
 .background-overlay {
     position: fixed;
 
-    top: 0;
-    left: 0;
+    inset: 0;
 
     width: 100%;
     height: 100%;
 
-    z-index: 1;
-
-    /*
-     * IMPORTANT:
-     * Allows scrolling/clicking through the overlay.
-     */
-    pointer-events: none;
-
     background:
         linear-gradient(
             to bottom,
-            rgba(0, 0, 0, 0.70) 0%,
-            rgba(0, 0, 0, 0.30) 35%,
-            rgba(0, 0, 0, 0.35) 60%,
-            rgba(0, 0, 0, 0.80) 100%
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.20) 40%,
+            rgba(0, 0, 0, 0.70)
         );
+
+    pointer-events: none;
+
+    z-index: 1;
 }
 
 
@@ -149,10 +142,14 @@ body {
     position: relative;
 
     width: 100%;
-
     min-height: 100vh;
 
-    z-index: 2;
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+
+    z-index: 5;
 }
 
 
@@ -161,13 +158,16 @@ body {
    ========================================================= */
 
 .header {
-    position: relative;
+    position: fixed;
 
-    z-index: 10;
+    top: 0;
+    left: 0;
 
     width: 100%;
+    height: 88px;
 
-    height: 74px;
+    padding:
+        12px 40px;
 
     display: flex;
 
@@ -175,15 +175,14 @@ body {
 
     justify-content: space-between;
 
-    padding:
-        0 35px;
+    gap: 30px;
 
     background:
         rgba(
-            15,
-            15,
-            15,
-            0.65
+            5,
+            5,
+            5,
+            0.88
         );
 
     border-bottom:
@@ -192,14 +191,12 @@ body {
             255,
             255,
             255,
-            0.12
+            0.10
         );
 
-    backdrop-filter:
-        blur(10px);
+    backdrop-filter: blur(10px);
 
-    -webkit-backdrop-filter:
-        blur(10px);
+    z-index: 2000;
 }
 
 
@@ -212,70 +209,150 @@ body {
 
     align-items: center;
 
+    justify-content: flex-start;
+
     gap: 10px;
 
-    color: #fff;
+    flex-shrink: 0;
 
-    font-size: 27px;
+    min-width: 0;
+}
+
+
+.pig-button {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    padding: 0;
+
+    border: none;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+.pig-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+.pig-button:hover {
+    transform: scale(1.08);
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(
+                255,
+                150,
+                200,
+                0.75
+            )
+        );
+}
+
+
+.pig-button:active {
+    transform: scale(0.95);
+}
+
+
+.logo-title {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 28px;
 
     font-weight: 700;
+
+    line-height: 1;
 
     white-space: nowrap;
 }
 
 
-.logo-icon {
-    font-size: 28px;
-}
-
-
 /* =========================================================
-   SEARCH CONTAINER
+   SEARCH
    ========================================================= */
 
 .search-container {
-    display: flex;
-
-    width: 460px;
+    width: min(
+        480px,
+        45vw
+    );
 
     height: 48px;
 
-    flex-shrink: 0;
+    display: flex;
+
+    flex-shrink: 1;
+
+    min-width: 0;
 }
 
 
-/* =========================================================
-   SEARCH INPUT
-   ========================================================= */
-
 .search-container input {
     flex: 1;
+
+    width: 100%;
 
     min-width: 0;
 
     height: 48px;
 
     padding:
-        0 18px;
+        0 16px;
 
     border: none;
 
     outline: none;
 
+    border-radius:
+        9px 0 0 9px;
+
     background:
         rgba(
-            45,
-            45,
-            45,
-            0.95
+            55,
+            55,
+            55,
+            0.90
         );
 
-    color: #fff;
+    color: #ffffff;
 
     font-size: 16px;
-
-    border-radius:
-        8px 0 0 8px;
 }
 
 
@@ -285,41 +362,56 @@ body {
             255,
             255,
             255,
-            0.45
+            0.55
         );
 }
 
 
-/* =========================================================
-   SEARCH BUTTON
-   ========================================================= */
+.search-container input:focus {
+    background:
+        rgba(
+            65,
+            65,
+            65,
+            0.95
+        );
+}
+
 
 .search-container button {
-    width: 64px;
+    width: 68px;
+
+    min-width: 68px;
 
     height: 48px;
 
     border: none;
 
-    background: #ff0000;
+    border-radius:
+        0 9px 9px 0;
 
-    color: #fff;
+    background: #ff0808;
+
+    color: #ffffff;
+
+    font-size: 21px;
 
     cursor: pointer;
 
-    font-size: 19px;
+    display: flex;
 
-    border-radius:
-        0 8px 8px 0;
+    align-items: center;
+
+    justify-content: center;
 
     transition:
-        background 0.2s,
-        transform 0.15s;
+        background 0.2s ease,
+        transform 0.2s ease;
 }
 
 
 .search-container button:hover {
-    background: #d90000;
+    background: #ff2424;
 }
 
 
@@ -335,64 +427,79 @@ body {
 .main {
     position: relative;
 
-    z-index: 5;
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding-top: 88px;
 
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1fr)
-        350px;
+        minmax(
+            0,
+            1fr
+        )
+        360px;
 
-    /*
-     * IMPORTANT:
-     *
-     * Do NOT use:
-     *
-     * height: 100vh;
-     * overflow: hidden;
-     *
-     * We want normal browser scrolling.
-     */
-    min-height:
-        calc(
-            100vh - 74px
-        );
+    z-index: 10;
 
-    padding-bottom: 150px;
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        visibility 0.5s ease;
 }
 
 
 /* =========================================================
-   SEARCH CONTENT
+   CONTENT HIDE
+   ========================================================= */
+
+.main.content-hidden {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        scale(0.985);
+}
+
+
+/* =========================================================
+   CONTENT AREA
    ========================================================= */
 
 .content {
     position: relative;
 
-    min-height: 1200px;
+    width: 100%;
 
-    padding: 35px;
+    min-width: 0;
 
-    /*
-     * IMPORTANT:
-     * No overflow-y:auto here.
-     *
-     * The browser page itself scrolls.
-     */
+    min-height:
+        calc(
+            100vh - 88px
+        );
+
+    padding:
+        40px;
 }
 
-
-/* =========================================================
-   SEARCH RESULTS HEADER
-   ========================================================= */
 
 .section-header {
-    margin-bottom: 25px;
+    width: 100%;
+
+    margin-bottom: 30px;
 }
 
 
-.section-header h1 {
-    font-size: 32px;
+.section-header h1,
+.content h1 {
+    color: #ffffff;
+
+    font-size: 36px;
 
     line-height: 1.2;
 
@@ -401,24 +508,53 @@ body {
 
 
 /* =========================================================
-   SEARCH RESULTS GRID
+   EMPTY SEARCH MESSAGE
+   ========================================================= */
+
+.empty-message {
+    width: 100%;
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.55
+        );
+
+    font-size: 17px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SONG GRID
    ========================================================= */
 
 .song-grid {
+    width: 100%;
+
     display: grid;
 
     grid-template-columns:
         repeat(
-            auto-fill,
+            4,
             minmax(
-                240px,
+                0,
                 1fr
             )
         );
 
-    gap: 20px;
-
-    width: 100%;
+    gap: 22px;
 }
 
 
@@ -429,28 +565,21 @@ body {
 .song-card {
     position: relative;
 
+    width: 100%;
+
+    min-width: 0;
+
     overflow: hidden;
 
-    width: 100%;
+    border-radius: 12px;
 
     background:
         rgba(
-            20,
-            20,
-            20,
-            0.82
+            30,
+            30,
+            30,
+            0.90
         );
-
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.10
-        );
-
-    border-radius: 12px;
 
     cursor: pointer;
 
@@ -463,14 +592,14 @@ body {
 
 .song-card:hover {
     transform:
-        translateY(-5px);
+        translateY(-4px);
 
     background:
         rgba(
-            40,
-            40,
-            40,
-            0.92
+            45,
+            45,
+            45,
+            0.95
         );
 
     box-shadow:
@@ -484,10 +613,6 @@ body {
 }
 
 
-/* =========================================================
-   SONG THUMBNAIL
-   ========================================================= */
-
 .song-card img {
     display: block;
 
@@ -496,39 +621,47 @@ body {
     aspect-ratio: 16 / 9;
 
     object-fit: cover;
+
+    background: #111111;
 }
 
 
-/* =========================================================
-   SONG INFORMATION
-   ========================================================= */
-
 .song-info {
     padding:
-        13px 15px 15px;
+        12px 14px 15px;
 }
 
 
 .song-title {
-    font-size: 16px;
-
-    font-weight: 700;
-
-    line-height: 21px;
-
-    color: #fff;
-
-    white-space: nowrap;
+    width: 100%;
 
     overflow: hidden;
 
+    white-space: nowrap;
+
     text-overflow: ellipsis;
 
-    margin-bottom: 7px;
+    color: #ffffff;
+
+    font-size: 16px;
+
+    line-height: 21px;
+
+    font-weight: 600;
 }
 
 
 .song-channel {
+    margin-top: 6px;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
     color:
         rgba(
             255,
@@ -538,58 +671,34 @@ body {
         );
 
     font-size: 13px;
-
-    line-height: 18px;
-
-    white-space: nowrap;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
 }
 
 
 /* =========================================================
-   EMPTY MESSAGE
-   ========================================================= */
-
-.empty-message {
-    width: 100%;
-
-    padding:
-        60px 20px;
-
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.55
-        );
-
-    text-align: center;
-
-    font-size: 15px;
-}
-
-
-/* =========================================================
-   PLAYLIST SIDEBAR
+   SIDEBAR
    ========================================================= */
 
 .sidebar {
     position: relative;
 
-    min-height: 1200px;
+    width: 100%;
 
-    padding: 25px;
+    min-width: 0;
+
+    min-height:
+        calc(
+            100vh - 88px
+        );
+
+    padding:
+        30px 22px;
 
     background:
         rgba(
             15,
             15,
             15,
-            0.62
+            0.82
         );
 
     border-left:
@@ -598,20 +707,12 @@ body {
             255,
             255,
             255,
-            0.12
+            0.10
         );
 
-    backdrop-filter:
-        blur(10px);
-
-    -webkit-backdrop-filter:
-        blur(10px);
+    backdrop-filter: blur(8px);
 }
 
-
-/* =========================================================
-   PLAYLIST HEADER
-   ========================================================= */
 
 .playlist-header {
     display: flex;
@@ -620,16 +721,16 @@ body {
 
     justify-content: space-between;
 
-    margin-bottom: 20px;
+    gap: 10px;
+
+    margin-bottom: 25px;
 }
 
 
 .playlist-header h2 {
-    font-size: 24px;
+    font-size: 28px;
 
-    line-height: 30px;
-
-    font-weight: 700;
+    line-height: 1.2;
 }
 
 
@@ -639,10 +740,12 @@ body {
             255,
             255,
             255,
-            0.50
+            0.55
         );
 
-    font-size: 13px;
+    font-size: 14px;
+
+    white-space: nowrap;
 }
 
 
@@ -655,24 +758,47 @@ body {
 }
 
 
-/* =========================================================
-   PLAYLIST ITEM
-   ========================================================= */
+.empty-playlist {
+    padding-top: 30px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.45
+        );
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
 
 .playlist-item {
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    margin-bottom: 8px;
+
     display: flex;
 
     align-items: center;
 
-    gap: 12px;
+    gap: 10px;
 
-    width: 100%;
+    border-radius: 9px;
 
-    padding: 10px;
-
-    margin-bottom: 5px;
-
-    border-radius: 8px;
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
 
     cursor: pointer;
 
@@ -687,32 +813,17 @@ body {
             255,
             255,
             255,
-            0.10
+            0.12
         );
 }
 
-
-.playlist-item.active {
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.16
-        );
-}
-
-
-/* =========================================================
-   PLAYLIST THUMBNAIL
-   ========================================================= */
 
 .playlist-item img {
-    width: 65px;
+    width: 76px;
 
-    height: 45px;
+    height: 48px;
 
-    flex-shrink: 0;
+    min-width: 76px;
 
     object-fit: cover;
 
@@ -720,34 +831,32 @@ body {
 }
 
 
-/* =========================================================
-   PLAYLIST INFORMATION
-   ========================================================= */
-
 .playlist-item-info {
     min-width: 0;
-
-    flex: 1;
 }
 
 
 .playlist-item-title {
-    font-size: 14px;
-
-    font-weight: 600;
-
-    line-height: 18px;
+    overflow: hidden;
 
     white-space: nowrap;
 
-    overflow: hidden;
-
     text-overflow: ellipsis;
+
+    font-size: 15px;
+
+    font-weight: 600;
 }
 
 
 .playlist-item-channel {
     margin-top: 4px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
 
     color:
         rgba(
@@ -758,36 +867,6 @@ body {
         );
 
     font-size: 12px;
-
-    line-height: 16px;
-
-    white-space: nowrap;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-}
-
-
-/* =========================================================
-   EMPTY PLAYLIST
-   ========================================================= */
-
-.empty-playlist {
-    padding:
-        30px 10px;
-
-    text-align: center;
-
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.45
-        );
-
-    font-size: 14px;
 }
 
 
@@ -795,132 +874,117 @@ body {
    FLOATING MUSIC PLAYER
    ========================================================= */
 
-/* =========================================================
-   CENTER FLOATING MUSIC PLAYER
-   ========================================================= */
-
 .music-player {
     position: fixed;
 
-    /*
-     * EXACT CENTER OF SCREEN
-     */
     top: 50%;
     left: 50%;
 
-    transform: translate(-50%, -50%);
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
 
-    /*
-     * Always above the scrolling content
-     */
-    z-index: 9999;
+    width:
+        min(
+            890px,
+            calc(
+                100vw - 90px
+            )
+        );
 
-    /*
-     * Player size
-     */
-    width: min(
-        760px,
-        calc(100vw - 40px)
-    );
+    min-height: 96px;
 
-    min-height: 105px;
+    padding:
+        10px 14px;
 
-    /*
-     * Layout
-     */
     display: grid;
 
     grid-template-columns:
         64px
-        minmax(0, 1fr)
+        minmax(
+            0,
+            1fr
+        )
         auto
         auto;
 
     align-items: center;
 
-    gap: 15px;
+    gap: 14px;
 
-    padding:
-        12px
-        18px
-        12px
-        12px;
-
-    /*
-     * Glass background
-     */
-    background:
-        rgba(
-            25,
-            20,
-            18,
-            0.82
-        );
-
-    /*
-     * Strong blur
-     */
-    backdrop-filter:
-        blur(25px);
-
-    -webkit-backdrop-filter:
-        blur(25px);
-
-    /*
-     * Border
-     */
     border:
         1px solid
         rgba(
             255,
             255,
             255,
-            0.30
+            0.25
         );
 
-    /*
-     * Rounded player
-     */
-    border-radius: 28px;
+    border-radius: 26px;
 
-    /*
-     * Deep floating shadow
-     */
+    background:
+        rgba(
+            18,
+            15,
+            14,
+            0.90
+        );
+
+    backdrop-filter:
+        blur(18px);
+
     box-shadow:
-        0 20px 60px
+        0 20px 70px
         rgba(
             0,
             0,
             0,
-            0.65
+            0.60
         );
 
-    /*
-     * Prevent content from accidentally
-     * covering the player
-     */
-    isolation: isolate;
+    z-index: 5000;
+
+    transition:
+        opacity 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
 }
-.music-player::before {
-    content: "";
 
-    position: absolute;
 
-    inset: 0;
+/* =========================================================
+   PLAYER PLAYING OPACITY
+   ========================================================= */
 
-    border-radius: inherit;
-
-    pointer-events: none;
+.music-player.playing {
+    opacity: 0.40;
 
     background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.08),
-            transparent 45%
+        rgba(
+            18,
+            15,
+            14,
+            0.60
         );
 
-    z-index: -1;
+    box-shadow:
+        0 15px 50px
+        rgba(
+            0,
+            0,
+            0,
+            0.40
+        );
 }
+
+
+.music-player:not(.playing) {
+    opacity: 1;
+}
+
+
 /* =========================================================
    PLAYER THUMBNAIL
    ========================================================= */
@@ -930,13 +994,13 @@ body {
 
     height: 64px;
 
-    flex-shrink: 0;
+    min-width: 64px;
+
+    border-radius: 11px;
 
     overflow: hidden;
 
-    border-radius: 12px;
-
-    background: #111;
+    background: #111111;
 }
 
 
@@ -952,41 +1016,49 @@ body {
 
 
 /* =========================================================
-   PLAYER INFORMATION
+   PLAYER INFO
    ========================================================= */
 
 .player-info {
+    width: 100%;
+
     min-width: 0;
 
     overflow: hidden;
 }
 
 
-.current-title {
+.current-title,
+#currentTitle {
     width: 100%;
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    line-height: 21px;
-
-    color: #fff;
-
-    white-space: nowrap;
 
     overflow: hidden;
 
+    white-space: nowrap;
+
     text-overflow: ellipsis;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    line-height: 22px;
+
+    font-weight: 700;
 }
 
 
-.current-channel {
+.current-channel,
+#currentChannel {
     width: 100%;
 
-    margin-top: 3px;
+    overflow: hidden;
 
-    margin-bottom: 8px;
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    margin-top: 3px;
 
     color:
         rgba(
@@ -998,13 +1070,7 @@ body {
 
     font-size: 13px;
 
-    line-height: 17px;
-
-    white-space: nowrap;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
+    line-height: 18px;
 }
 
 
@@ -1013,13 +1079,15 @@ body {
    ========================================================= */
 
 .seek-row {
+    width: 100%;
+
     display: flex;
 
     align-items: center;
 
     gap: 8px;
 
-    width: 100%;
+    margin-top: 8px;
 }
 
 
@@ -1034,51 +1102,39 @@ body {
             0.65
         );
 
-    font-size: 11px;
+    font-size: 10px;
 
-    line-height: 12px;
+    text-align: center;
 }
 
-
-/* =========================================================
-   SEEK BAR
-   ========================================================= */
 
 #seekBar {
     flex: 1;
 
     width: 100%;
 
-    height: 4px;
+    min-width: 0;
+
+    height: 5px;
 
     appearance: none;
 
     -webkit-appearance: none;
 
-    border: none;
-
-    outline: none;
-
-    border-radius: 10px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
+    background: transparent;
 
     cursor: pointer;
+
+    outline: none;
 }
 
 
-/*
- * Chrome / Edge / Safari
- */
+/* =========================================================
+   SEEK BAR - CHROME
+   ========================================================= */
 
 #seekBar::-webkit-slider-runnable-track {
-    height: 4px;
+    height: 5px;
 
     border-radius: 10px;
 
@@ -1087,7 +1143,7 @@ body {
             255,
             255,
             255,
-            0.25
+            0.35
         );
 }
 
@@ -1097,28 +1153,28 @@ body {
 
     -webkit-appearance: none;
 
-    width: 10px;
+    width: 13px;
 
-    height: 10px;
+    height: 13px;
 
-    margin-top: -3px;
+    margin-top: -4px;
 
     border: none;
 
     border-radius: 50%;
 
-    background: #fff;
+    background: #ffffff;
 
     cursor: pointer;
 }
 
 
-/*
- * Firefox
- */
+/* =========================================================
+   SEEK BAR - FIREFOX
+   ========================================================= */
 
 #seekBar::-moz-range-track {
-    height: 4px;
+    height: 5px;
 
     border-radius: 10px;
 
@@ -1127,21 +1183,21 @@ body {
             255,
             255,
             255,
-            0.25
+            0.35
         );
 }
 
 
 #seekBar::-moz-range-thumb {
-    width: 10px;
+    width: 13px;
 
-    height: 10px;
+    height: 13px;
 
     border: none;
 
     border-radius: 50%;
 
-    background: #fff;
+    background: #ffffff;
 
     cursor: pointer;
 }
@@ -1156,16 +1212,17 @@ body {
 
     align-items: center;
 
-    gap: 10px;
+    justify-content: center;
 
-    flex-shrink: 0;
+    gap: 10px;
 }
 
 
-.control-button {
-    width: 40px;
+.control-button,
+.play-button {
+    border: none;
 
-    height: 40px;
+    cursor: pointer;
 
     display: flex;
 
@@ -1173,16 +1230,22 @@ body {
 
     justify-content: center;
 
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
-
     border-radius: 50%;
+
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+
+.control-button {
+    width: 42px;
+
+    height: 42px;
+
+    min-width: 42px;
+
+    color: #ffffff;
 
     background:
         rgba(
@@ -1192,15 +1255,16 @@ body {
             0.08
         );
 
-    color: #fff;
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.20
+        );
 
-    cursor: pointer;
-
-    font-size: 14px;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    font-size: 16px;
 }
 
 
@@ -1210,80 +1274,49 @@ body {
             255,
             255,
             255,
-            0.18
+            0.16
         );
 
-    transform:
-        scale(1.05);
+    transform: scale(1.05);
 }
 
-
-.control-button:active {
-    transform:
-        scale(0.94);
-}
-
-
-/* =========================================================
-   PLAY BUTTON
-   ========================================================= */
 
 .play-button {
-    width: 50px;
+    width: 54px;
 
-    height: 50px;
+    height: 54px;
 
-    display: flex;
+    min-width: 54px;
 
-    align-items: center;
+    color: #000000;
 
-    justify-content: center;
+    background:
+        #ffae00;
 
-    border:
-        1px solid
+    box-shadow:
+        0 0 25px
         rgba(
             255,
-            255,
-            255,
+            174,
+            0,
             0.30
         );
 
-    border-radius: 50%;
-
-    background: #f5a000;
-
-    color: #111;
-
-    cursor: pointer;
-
-    font-size: 18px;
-
-    box-shadow:
-        0 5px 20px
-        rgba(
-            245,
-            160,
-            0,
-            0.35
-        );
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+    font-size: 19px;
 }
 
 
 .play-button:hover {
-    background: #ffad0a;
+    transform: scale(1.07);
 
-    transform:
-        scale(1.07);
+    background:
+        #ffb81c;
 }
 
 
-.play-button:active {
-    transform:
-        scale(0.94);
+.play-button:active,
+.control-button:active {
+    transform: scale(0.94);
 }
 
 
@@ -1298,46 +1331,32 @@ body {
 
     gap: 7px;
 
-    flex-shrink: 0;
+    min-width: 115px;
 }
 
 
 .volume-control span {
-    font-size: 14px;
+    font-size: 16px;
 }
 
 
 #volumeControl {
     width: 85px;
 
-    height: 4px;
+    height: 5px;
 
     appearance: none;
 
     -webkit-appearance: none;
 
-    border: none;
-
-    outline: none;
+    background: transparent;
 
     cursor: pointer;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
 }
 
 
-/*
- * Chrome / Edge / Safari
- */
-
 #volumeControl::-webkit-slider-runnable-track {
-    height: 4px;
+    height: 5px;
 
     border-radius: 10px;
 
@@ -1346,7 +1365,7 @@ body {
             255,
             255,
             255,
-            0.25
+            0.35
         );
 }
 
@@ -1356,9 +1375,9 @@ body {
 
     -webkit-appearance: none;
 
-    width: 12px;
+    width: 13px;
 
-    height: 12px;
+    height: 13px;
 
     margin-top: -4px;
 
@@ -1366,18 +1385,12 @@ body {
 
     border-radius: 50%;
 
-    background: #fff;
-
-    cursor: pointer;
+    background: #ffffff;
 }
 
 
-/*
- * Firefox
- */
-
 #volumeControl::-moz-range-track {
-    height: 4px;
+    height: 5px;
 
     border-radius: 10px;
 
@@ -1386,83 +1399,168 @@ body {
             255,
             255,
             255,
-            0.25
+            0.35
         );
 }
 
 
 #volumeControl::-moz-range-thumb {
-    width: 12px;
+    width: 13px;
 
-    height: 12px;
+    height: 13px;
 
     border: none;
 
     border-radius: 50%;
 
-    background: #fff;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   SHOW / HIDE CONTENT BUTTON
+   ========================================================= */
+
+.content-toggle-button {
+    position: fixed;
+
+    top: 50%;
+
+    right: 22px;
+
+    transform:
+        translateY(-50%);
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.30
+        );
+
+    background:
+        rgba(
+            20,
+            20,
+            20,
+            0.80
+        );
+
+    color: #ffffff;
+
+    font-size: 19px;
 
     cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 10000;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.content-toggle-button:hover {
+    background:
+        rgba(
+            60,
+            60,
+            60,
+            0.90
+        );
+
+    transform:
+        translateY(-50%)
+        scale(1.05);
 }
 
 
 /* =========================================================
-   PAGE SCROLLBAR
+   DESKTOP - MEDIUM
    ========================================================= */
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-    width: 8px;
-}
+@media screen and (max-width: 1200px) {
+
+    .header {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
 
 
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-    background:
-        rgba(
-            0,
-            0,
-            0,
-            0.5
-        );
-}
+    .content {
+        padding: 30px;
+    }
 
 
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
-
-    border-radius: 10px;
-}
+    .song-grid {
+        grid-template-columns:
+            repeat(
+                3,
+                minmax(
+                    0,
+                    1fr
+                )
+            );
+    }
 
 
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.40
-        );
+    .sidebar {
+        width: 320px;
+    }
+
+
+    .main {
+        grid-template-columns:
+            minmax(
+                0,
+                1fr
+            )
+            320px;
+    }
+
+
+    .music-player {
+        width:
+            min(
+                800px,
+                calc(
+                    100vw - 80px
+                )
+            );
+    }
 }
 
 
 /* =========================================================
-   MOBILE - 900px
+   TABLET
    ========================================================= */
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
 
     .header {
         padding:
-            0 18px;
+            10px 18px;
+    }
+
+
+    .logo-title {
+        font-size: 24px;
     }
 
 
@@ -1470,10 +1568,6 @@ body::-webkit-scrollbar-thumb:hover {
         width: 320px;
     }
 
-
-    /*
-     * Hide playlist on smaller screens.
-     */
 
     .main {
         grid-template-columns: 1fr;
@@ -1485,798 +1579,54 @@ body::-webkit-scrollbar-thumb:hover {
     }
 
 
-    /*
-     * Floating player becomes smaller.
-     */
-
-    .music-player {
-        width:
-            calc(100vw - 30px);
-
-        grid-template-columns:
-            55px
-            minmax(0, 1fr)
-            auto;
-
-        gap: 10px;
-
-        padding:
-            10px
-            12px
-            10px
-            10px;
-
-        border-radius: 24px;
-    }
-
-
-    .player-thumbnail {
-        width: 55px;
-
-        height: 55px;
-
-        border-radius: 10px;
-    }
-
-
-    .volume-control {
-        display: none;
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE - 600px
-   ========================================================= */
-
-@media (max-width: 600px) {
-
-    .header {
-        height: 65px;
-
-        padding:
-            0 12px;
-    }
-
-
-/* =========================================================
-   PIGGY MUSIC LOGO
-   ========================================================= */
-
-.logo {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-}
-
-
-/* =========================================================
-   PIGGY BUTTON
-   ========================================================= */
-
-.pig-button {
-    position: relative;
-
-    width: 48px;
-
-    height: 48px;
-
-    padding: 0;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    overflow: hidden;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    transition:
-        transform 0.2s ease,
-        filter 0.2s ease;
-}
-
-
-/* Piggy image */
-
-.pig-button img {
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: cover;
-
-    display: block;
-
-    border-radius: 50%;
-}
-
-
-/* Hover */
-
-.pig-button:hover {
-    transform: scale(1.12);
-
-    filter:
-        drop-shadow(
-            0 0 10px
-            rgba(255, 130, 190, 0.7)
-        );
-}
-
-
-/* Click */
-
-.pig-button:active {
-    transform: scale(0.92);
-}
-
-
-/* Logo text */
-
-.logo-title {
-    font-size: 27px;
-
-    font-weight: 700;
-
-    color: #fff;
-
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 45px;
-    height: 45px;
-
-    background-image: url("image.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border-radius: 50%;
-}
-
-
-    .search-container {
-        width: 250px;
-
-        height: 40px;
-    }
-
-
-    .search-container input {
-        height: 40px;
-
-        font-size: 14px;
-    }
-
-
-    .search-container button {
-        width: 50px;
-
-        height: 40px;
-    }
-
-
-    .main {
-        min-height:
-            calc(
-                100vh - 65px
-            );
-    }
-
-
     .content {
-        min-height: 1500px;
-
-        padding: 20px;
-    }
-
-
-    .section-header h1 {
-        font-size: 26px;
+        padding:
+            30px 20px 300px;
     }
 
 
     .song-grid {
         grid-template-columns:
             repeat(
-                2,
+                3,
                 minmax(
                     0,
                     1fr
                 )
             );
-
-        gap: 12px;
     }
 
-
-    .song-info {
-        padding:
-            10px;
-    }
-
-
-    .song-title {
-        font-size: 14px;
-
-        line-height: 18px;
-    }
-
-
-    .song-channel {
-        font-size: 11px;
-    }
-
-
-    /*
-     * Player
-     */
 
     .music-player {
-        top: 10px;
-
         width:
             calc(
-                100vw - 16px
+                100vw - 60px
             );
 
-        min-height: 88px;
-
         grid-template-columns:
-            48px
-            minmax(0, 1fr)
+            58px
+            minmax(
+                0,
+                1fr
+            )
             auto;
 
-        gap: 8px;
-
-        padding:
-            9px;
-
-        border-radius: 22px;
+        gap: 10px;
     }
 
 
     .player-thumbnail {
-        width: 48px;
+        width: 58px;
 
-        height: 48px;
+        height: 58px;
 
-        border-radius: 8px;
+        min-width: 58px;
     }
 
 
-    .current-title {
-        font-size: 14px;
-
-        line-height: 18px;
-    }
-
-
-    .current-channel {
-        font-size: 11px;
-
-        margin-bottom: 5px;
-    }
-
-
-    .seek-row {
-        gap: 5px;
-    }
-
-
-    .seek-row span {
-        min-width: 25px;
-
-        font-size: 9px;
-    }
-
-
-    .player-controls {
-        gap: 5px;
-    }
-
-
-    .control-button {
-        width: 34px;
-
-        height: 34px;
-
-        font-size: 11px;
-    }
-
-
-    .play-button {
-        width: 44px;
-
-        height: 44px;
-
-        font-size: 16px;
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE - 430px
-   ========================================================= */
-
-@media (max-width: 430px) {
-
-    .logo {
+    .volume-control {
         display: none;
     }
-
-
-    .search-container {
-        width: 100%;
-    }
-
-
-    .header {
-        justify-content: center;
-    }
-
-
-    .song-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    /*
-     * Hide previous/next to save space.
-     */
-
-    .control-button {
-        display: none;
-    }
-
-
-    .music-player {
-        grid-template-columns:
-            48px
-            minmax(0, 1fr)
-            44px;
-    }
-
-}
-
-/* =========================================================
-   PIGGY MUSIC LOGO
-   ========================================================= */
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.pig-button {
-    width: 48px;
-    height: 48px;
-
-    padding: 0;
-    border: none;
-
-    background: transparent;
-
-    border-radius: 50%;
-    overflow: hidden;
-
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    transition:
-        transform 0.2s ease,
-        filter 0.2s ease;
-}
-
-.pig-button img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-
-    border-radius: 50%;
-}
-
-.pig-button:hover {
-    transform: scale(1.1);
-
-    filter:
-        drop-shadow(
-            0 0 10px
-            rgba(255, 130, 190, 0.8)
-        );
-}
-
-.pig-button:active {
-    transform: scale(0.95);
-}
-
-.logo-title {
-    font-size: 27px;
-    font-weight: 700;
-
-    color: #fff;
-
-    white-space: nowrap;
-}
-
-/* =========================================================
-   AUTO HIDE CONTENT
-   ========================================================= */
-
-.main {
-    position: relative;
-
-    z-index: 5;
-
-    transition:
-        opacity 0.5s ease,
-        transform 0.5s ease,
-        visibility 0.5s ease;
-}
-
-
-/*
- * When content is hidden
- */
-
-.main.content-hidden {
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transform:
-        scale(0.98);
-}
-
-
-/* =========================================================
-   SHOW CONTENT BUTTON
-   ========================================================= */
-
-.content-toggle-button {
-
-    position: fixed;
-
-    right: 22px;
-
-    top: 50%;
-
-    transform:
-        translateY(-50%);
-
-    z-index: 10000;
-
-    width: 48px;
-
-    height: 48px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    border: 1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.30
-        );
-
-    border-radius: 50%;
-
-    background:
-        rgba(
-            25,
-            25,
-            25,
-            0.75
-        );
-
-    color: #fff;
-
-    font-size: 20px;
-
-    cursor: pointer;
-
-    backdrop-filter:
-        blur(15px);
-
-    -webkit-backdrop-filter:
-        blur(15px);
-
-    box-shadow:
-        0 10px 30px
-        rgba(
-            0,
-            0,
-            0,
-            0.50
-        );
-
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        opacity 0.3s ease;
-}
-
-
-/*
- * Hover
- */
-
-.content-toggle-button:hover {
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.18
-        );
-
-    transform:
-        translateY(-50%)
-        scale(1.08);
-}
-
-
-/*
- * When content is visible,
- * the button can be slightly transparent.
- */
-
-.content-toggle-button.content-visible {
-
-    opacity: 0.55;
-}
-
-
-/* =========================================================
-   CENTER MUSIC PLAYER
-   ========================================================= */
-
-.music-player {
-
-    position: fixed;
-
-    top: 50%;
-
-    left: 50%;
-
-    transform:
-        translate(
-            -50%,
-            -50%
-        );
-
-    z-index: 9999;
-
-    width:
-        min(
-            760px,
-            calc(100vw - 40px)
-        );
-
-    min-height: 105px;
-
-    display: grid;
-
-    grid-template-columns:
-        64px
-        minmax(0, 1fr)
-        auto
-        auto;
-
-    align-items: center;
-
-    gap: 15px;
-
-    padding:
-        12px
-        18px
-        12px
-        12px;
-
-    background:
-        rgba(
-            25,
-            20,
-            18,
-            0.82
-        );
-
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.30
-        );
-
-    border-radius: 28px;
-
-    backdrop-filter:
-        blur(25px);
-
-    -webkit-backdrop-filter:
-        blur(25px);
-
-    box-shadow:
-        0 20px 60px
-        rgba(
-            0,
-            0,
-            0,
-            0.65
-        );
-}
-
-
-/* =========================================================
-   PLAYER SEEK BAR
-   ========================================================= */
-
-#seekBar {
-
-    flex: 1;
-
-    width: 100%;
-
-    height: 5px;
-
-    appearance: none;
-
-    -webkit-appearance: none;
-
-    border: none;
-
-    outline: none;
-
-    border-radius: 10px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
-
-    cursor: pointer;
-}
-
-
-/*
- * Chrome / Edge / Safari
- */
-
-#seekBar::-webkit-slider-runnable-track {
-
-    height: 5px;
-
-    border-radius: 10px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
-}
-
-
-#seekBar::-webkit-slider-thumb {
-
-    appearance: none;
-
-    -webkit-appearance: none;
-
-    width: 12px;
-
-    height: 12px;
-
-    margin-top: -3.5px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background: #ffffff;
-
-    cursor: pointer;
-}
-
-
-/*
- * Firefox
- */
-
-#seekBar::-moz-range-track {
-
-    height: 5px;
-
-    border-radius: 10px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.25
-        );
-}
-
-
-#seekBar::-moz-range-thumb {
-
-    width: 12px;
-
-    height: 12px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background: #ffffff;
-
-    cursor: pointer;
-}
-
-
-/* =========================================================
-   PLAYER GLOW WHEN PLAYING
-   ========================================================= */
-
-/* =========================================================
-   PLAYER WHILE MUSIC IS PLAYING
-   ========================================================= */
-
-.music-player {
-    opacity: 1;
-
-    transition:
-        opacity 0.4s ease,
-        background 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-
-.music-player.playing {
-    opacity: 0.4;
-    /* top: 20%; */
-    border: none;
-    background: transparent;
 }
 
 
@@ -2284,47 +1634,699 @@ body::-webkit-scrollbar-thumb:hover {
    MOBILE
    ========================================================= */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
+
+    html,
+    body {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        overflow-x: hidden !important;
+    }
+
+
+    .app {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        overflow-x: hidden !important;
+    }
+
+
+    /* =====================================================
+       MOBILE HEADER
+       ===================================================== */
+
+    .header {
+        position: fixed !important;
+
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 100vw !important;
+
+        max-width: 100vw !important;
+
+        height: 105px !important;
+
+        padding:
+            8px 10px !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        justify-content: flex-start !important;
+
+        gap: 7px !important;
+
+        transform: none !important;
+
+        overflow: visible !important;
+
+        z-index: 9999 !important;
+    }
+
+
+    /* =====================================================
+       MOBILE LOGO
+       ===================================================== */
+
+    .logo {
+        display: flex !important;
+
+        width: 100% !important;
+
+        height: 40px !important;
+
+        min-width: 0 !important;
+
+        align-items: center !important;
+
+        justify-content: flex-start !important;
+
+        gap: 8px !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        overflow: visible !important;
+    }
+
+
+    .pig-button {
+        display: flex !important;
+
+        width: 38px !important;
+
+        height: 38px !important;
+
+        min-width: 38px !important;
+
+        max-width: 38px !important;
+
+        flex-shrink: 0 !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+    }
+
+
+    .logo-title {
+        display: block !important;
+
+        width: auto !important;
+
+        max-width: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 21px !important;
+
+        line-height: 1 !important;
+
+        font-weight: 700 !important;
+
+        white-space: nowrap !important;
+
+        overflow: visible !important;
+
+        text-overflow: clip !important;
+    }
+
+
+    /* =====================================================
+       MOBILE SEARCH
+       ===================================================== */
+
+    .search-container {
+        display: flex !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 42px !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+    }
+
+
+    .search-container input {
+        flex: 1 !important;
+
+        width: auto !important;
+
+        min-width: 0 !important;
+
+        height: 42px !important;
+
+        padding:
+            0 12px !important;
+
+        font-size: 14px !important;
+    }
+
+
+    .search-container button {
+        width: 50px !important;
+
+        min-width: 50px !important;
+
+        max-width: 50px !important;
+
+        height: 42px !important;
+    }
+
+
+    /* =====================================================
+       MOBILE MAIN
+       ===================================================== */
+
+    .main {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        display: block !important;
+
+        padding-top: 105px !important;
+
+        transform: none !important;
+    }
+
+
+    .content {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        padding:
+            25px 10px 350px !important;
+    }
+
+
+    .section-header {
+        width: 100% !important;
+
+        margin-bottom: 20px !important;
+    }
+
+
+    .section-header h1,
+    .content h1 {
+        font-size: 28px !important;
+
+        line-height: 1.2 !important;
+    }
+
+
+    /* =====================================================
+       MOBILE SONG GRID
+       ===================================================== */
+
+    .song-grid {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(
+                    0,
+                    1fr
+                )
+            ) !important;
+
+        gap: 8px !important;
+    }
+
+
+    .song-card {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+    }
+
+
+    .song-card img {
+        width: 100% !important;
+
+        height: auto !important;
+
+        aspect-ratio: 16 / 9 !important;
+
+        object-fit: cover !important;
+    }
+
+
+    .song-info {
+        padding:
+            8px 9px 10px;
+    }
+
+
+    .song-title {
+        font-size: 12px;
+
+        line-height: 16px;
+    }
+
+
+    .song-channel {
+        font-size: 10px;
+
+        line-height: 13px;
+    }
+
+
+    /* =====================================================
+       MOBILE SIDEBAR
+       ===================================================== */
+
+    .sidebar {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       MOBILE PLAYER
+       ===================================================== */
+
+    .music-player {
+        position: fixed !important;
+
+        top: 50% !important;
+
+        left: 50% !important;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            ) !important;
+
+        width:
+            calc(
+                100vw - 65px
+            ) !important;
+
+        max-width:
+            calc(
+                100vw - 65px
+            ) !important;
+
+        min-width: 0 !important;
+
+        min-height: 80px !important;
+
+        height: auto !important;
+
+        padding: 8px !important;
+
+        display: grid !important;
+
+        grid-template-columns:
+            45px
+            minmax(
+                0,
+                1fr
+            )
+            42px !important;
+
+        align-items: center !important;
+
+        gap: 7px !important;
+
+        margin: 0 !important;
+
+        overflow: hidden !important;
+
+        border-radius: 20px !important;
+
+        z-index: 5000 !important;
+    }
+
+
+    /* =====================================================
+       MOBILE THUMBNAIL
+       ===================================================== */
+
+    .player-thumbnail {
+        width: 45px !important;
+
+        height: 45px !important;
+
+        min-width: 45px !important;
+
+        max-width: 45px !important;
+
+        border-radius: 8px !important;
+
+        overflow: hidden !important;
+    }
+
+
+    .player-thumbnail img {
+        display: block !important;
+
+        width: 100% !important;
+
+        height: 100% !important;
+
+        object-fit: cover !important;
+    }
+
+
+    /* =====================================================
+       MOBILE PLAYER INFO
+       ===================================================== */
+
+    .player-info {
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        max-width: 100% !important;
+
+        overflow: hidden !important;
+    }
+
+
+    .current-title,
+    #currentTitle {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow: hidden !important;
+
+        white-space: nowrap !important;
+
+        text-overflow: ellipsis !important;
+
+        font-size: 12px !important;
+
+        line-height: 16px !important;
+    }
+
+
+    .current-channel,
+    #currentChannel {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow: hidden !important;
+
+        white-space: nowrap !important;
+
+        text-overflow: ellipsis !important;
+
+        margin-top: 2px !important;
+
+        font-size: 9px !important;
+
+        line-height: 12px !important;
+    }
+
+
+    /* =====================================================
+       MOBILE SEEK
+       ===================================================== */
+
+    .seek-row {
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        gap: 4px !important;
+
+        margin-top: 5px !important;
+    }
+
+
+    .seek-row span {
+        min-width: 22px !important;
+
+        font-size: 8px !important;
+    }
+
+
+    #seekBar {
+        flex: 1 !important;
+
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 4px !important;
+    }
+
+
+    #seekBar::-webkit-slider-runnable-track {
+        height: 4px !important;
+    }
+
+
+    #seekBar::-webkit-slider-thumb {
+        width: 11px !important;
+
+        height: 11px !important;
+
+        margin-top: -3.5px !important;
+    }
+
+
+    /* =====================================================
+       MOBILE CONTROLS
+       ===================================================== */
+
+    .player-controls {
+        width: 42px !important;
+
+        min-width: 42px !important;
+
+        max-width: 42px !important;
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        gap: 0 !important;
+    }
+
+
+    .player-controls .control-button {
+        display: none !important;
+    }
+
+
+    .player-controls .play-button {
+        display: flex !important;
+
+        width: 40px !important;
+
+        height: 40px !important;
+
+        min-width: 40px !important;
+
+        max-width: 40px !important;
+
+        min-height: 40px !important;
+
+        max-height: 40px !important;
+
+        padding: 0 !important;
+
+        margin: 0 !important;
+
+        font-size: 14px !important;
+    }
+
+
+    /* =====================================================
+       MOBILE VOLUME
+       ===================================================== */
+
+    .volume-control {
+        display: none !important;
+    }
+
+
+    #volumeControl {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       MOBILE MENU BUTTON
+       ===================================================== */
 
     .content-toggle-button {
+        position: fixed !important;
 
-        right: 12px;
+        top: 50% !important;
 
-        width: 42px;
+        right: 7px !important;
 
-        height: 42px;
+        left: auto !important;
 
-        font-size: 17px;
+        transform:
+            translateY(-50%) !important;
+
+        width: 40px !important;
+
+        height: 40px !important;
+
+        min-width: 40px !important;
+
+        min-height: 40px !important;
+
+        padding: 0 !important;
+
+        z-index: 10000 !important;
+    }
+
+
+    /* =====================================================
+       HIDDEN CONTENT
+       ===================================================== */
+
+    .main.content-hidden {
+        opacity: 0 !important;
+
+        visibility: hidden !important;
+
+        pointer-events: none !important;
+
+        transform:
+            scale(
+                0.98
+            ) !important;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+    .header {
+        height: 102px !important;
+    }
+
+
+    .main {
+        padding-top: 102px !important;
+    }
+
+
+    .logo-title {
+        font-size: 19px !important;
+    }
+
+
+    .pig-button {
+        width: 36px !important;
+
+        height: 36px !important;
+
+        min-width: 36px !important;
+    }
+
+
+    .search-container,
+    .search-container input,
+    .search-container button {
+        height: 40px !important;
     }
 
 
     .music-player {
-
         width:
             calc(
-                100vw - 20px
-            );
+                100vw - 58px
+            ) !important;
 
-        min-height: 90px;
+        max-width:
+            calc(
+                100vw - 58px
+            ) !important;
 
         grid-template-columns:
-            50px
-            minmax(0, 1fr)
-            auto;
-
-        gap: 9px;
-
-        padding: 9px;
-
-        border-radius: 22px;
+            42px
+            minmax(
+                0,
+                1fr
+            )
+            40px !important;
     }
 
 
     .player-thumbnail {
+        width: 42px !important;
 
-        width: 50px;
+        height: 42px !important;
 
-        height: 50px;
+        min-width: 42px !important;
     }
 
+
+    .player-controls {
+        width: 40px !important;
+
+        min-width: 40px !important;
+    }
+
+
+    .player-controls .play-button {
+        width: 38px !important;
+
+        height: 38px !important;
+
+        min-width: 38px !important;
+
+        min-height: 38px !important;
+    }
 }
+
+
+/* =========================================================
+   END
+   ========================================================= */
