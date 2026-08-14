@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reddy Music</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FULL SCREEN YOUTUBE BACKGROUND
+         ===================================================== -->
+
+    <div id="youtube-background">
+
+        <div id="youtube-player"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DARK OVERLAY
+         ===================================================== -->
+
+    <div class="background-overlay"></div>
+
+
+    <!-- =====================================================
+         APPLICATION
+         ===================================================== -->
+
+    <div class="app">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="header">
+
+
+            <!-- LOGO -->
+
+        <div class="logo">
+
+            <button
+                id="pig-button"
+                class="pig-button"
+                type="button"
+                title="Piggy Music"
+                aria-label="Piggy Musfic"
+            >
+                <img
+                    src="assets/cate.png"
+                    alt="Barsha Music"
+                    <!-- alt="Piggy Music" -->
+                >
+            </button>
+
+            <span class="logo-title">
+                Barsha Music
+            </span>
+
+        </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search songs..."
+                    autocomplete="on"
+                >
+
+                <button
+                    id="searchButton"
+                    title="Search"
+                >
+                    🔍
+                </button>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             MAIN
+             ================================================= -->
+
+        <main class="main">
+
+
+            <!-- =================================================
+                 SEARCH RESULTS
+                 ================================================= -->
+
+            <section class="content">
+
+
+                <div class="section-header">
+
+                    <h1>
+                        Song
+                    </h1>
+
+                </div>
+
+
+                <div
+                    id="searchResults"
+                    class="song-grid"
+                >
+
+
+                    <div class="empty-message">
+
+                        Search for a song to get started
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 PLAYLIST
+                 ================================================= -->
+
+            <aside class="sidebar">
+
+
+                <div class="playlist-header">
+
+                    <h2>
+                        My Playlist
+                    </h2>
+
+
+                    <span id="playlistCount">
+                        0 songs
+                    </span>
+
+
+                </div>
+
+
+                <div
+                    id="playlist"
+                    class="playlist"
+                >
+
+
+                    <div class="empty-playlist">
+
+                        Your playlist is empty
+
+                    </div>
+
+
+                </div>
+
+
+            </aside>
+
+
+        </main>
+
+
+        <!-- =================================================
+             FLOATING MUSIC PLAYER
+             ================================================= -->
+<!-- =====================================================
+     SHOW / HIDE CONTENT BUTTON
+     ===================================================== -->
+
+        <button
+            id="contentToggleButton"
+            class="content-toggle-button"
+            type="button"
+            title="Show content"
+            aria-label="Show content"
+        >
+            ☰
+        </button>
+        <div class="music-player">
+
+
+            <!-- =================================================
+                 THUMBNAIL
+                 ================================================= -->
+
+            <div class="player-thumbnail">
+
+                <img
+                    id="playerThumbnail"
+                    src=""
+                    alt="Song thumbnail"
+                >
+
+            </div>
+
+
+            <!-- =================================================
+                 SONG INFORMATION
+                 ================================================= -->
+
+            <div class="player-info">
+
+
+                <div
+                    id="currentTitle"
+                    class="current-title"
+                >
+                    Nothing playing
+                </div>
+
+
+                <div
+                    id="currentChannel"
+                    class="current-channel"
+                >
+                    Select a song
+                </div>
+
+
+                <!-- SEEK BAR -->
+
+                <div class="seek-row">
+
+
+                    <span id="currentTime">
+                        0:00
+                    </span>
+
+
+                    <input
+                        type="range"
+                        id="seekBar"
+                        min="0"
+                        max="100"
+                        value="0"
+                        step="0.1"
+                    >
+
+
+                    <span id="duration">
+                        0:00
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 CONTROLS
+                 ================================================= -->
+
+            <div class="player-controls">
+
+
+                <button
+                    id="previousButton"
+                    class="control-button"
+                    title="Previous"
+                >
+                    ⏮
+                </button>
+
+
+                <button
+                    id="playButton"
+                    class="play-button"
+                    title="Play"
+                >
+                    ▶
+                </button>
+
+
+                <button
+                    id="nextButton"
+                    class="control-button"
+                    title="Next"
+                >
+                    ⏭
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 VOLUME
+                 ================================================= -->
+
+            <div class="volume-control">
+
+
+                <span>
+                    🔊
+                </span>
+
+
+                <input
+                    type="range"
+                    id="volumeControl"
+                    min="0"
+                    max="100"
+                    value="70"
+                    step="1"
+                >
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         IMPORTANT:
+         app.js comes BEFORE YouTube API.
+         This allows us to register the callback first.
+         ===================================================== -->
+
+    <script src="app.js"></script>
+
+    <script
+        src="https://www.youtube.com/iframe_api"
+    ></script>
+
+
+</body>
+
+</html>
